@@ -14,31 +14,55 @@ class User {
     this.address = userDetails.address || [];
     this.orders = userDetails.orders || [];
   }
+
+  getFirstName() {
+    const [firstName, lastName] = this.fullName.split(" ");
+    return firstName.charAt(0).toUpperCase() + firstName.slice(1);
+  }
+}
+let users = [];
+loadUsers();
+function loadUsers() {
+  users =
+    JSON.parse(localStorage.getItem("users")) ||
+    [
+      {
+        id: `#${crypto.randomUUID().toUpperCase()}`,
+        fullName: "Samia Hasan",
+        email: "raisa@gmail.com",
+        password: "1234Raisa",
+        address: {
+          address: [],
+        },
+        orders: {
+          order: [],
+        },
+      },
+  ]
+  users = users.map((user) => new User(user))
 }
 
-export const users = [
-  {
+function saveToStorage() {
+  localStorage.setItem("users", JSON.stringify(users));
+}
+export function getUser(email, password) {
+  const matchingUser = users.find((user) => {
+    return email === user.email && password === user.password;
+  });
+  return matchingUser;
+}
+export function addUser(user) {
+  users.push({
     id: `#${crypto.randomUUID().toUpperCase()}`,
-    fullName: "Samia Hasan",
-    email: "raisa@gmail.com",
-    password: "1234Raisa",
+    fullName: user.fullName,
+    email: user.email,
+    password: user.password,
     address: {
       address: [],
     },
     orders: {
       order: [],
     },
-  },
-].map((user) => {
-  return new User(user);
-});
-
-function saveToStorage() {
-  localStorage.setItem("users", JSON.stringify(users));
-}
-export function getUser(email, password) {
-  const matchingUser= users.find((user) => {
-    return email === user.email && password === user.password;
   });
-  return matchingUser
+  saveToStorage();
 }

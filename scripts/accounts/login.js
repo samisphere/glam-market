@@ -22,11 +22,11 @@ loginButton.addEventListener("click", () => {
   }
   const matchingUser = getUser(emailInput.value, passwordInput.value);
   if (!matchingUser) {
-    document.querySelector(".error-message").style.display = "flex";
+    document.querySelector(".error-message").classList.add('show');
   } else {
     sessionStorage.setItem('loggedInUser', JSON.stringify(matchingUser))
     window.location.href = '../../glam_market.html'
-    document.querySelector(".error-message").style.display = "none";
+    document.querySelector(".error-message").classList.remove('show');
     console.log(`hello ${matchingUser.fullName}`);
     
   }
@@ -35,11 +35,11 @@ loginButton.addEventListener("click", () => {
 
 //removing error message
 emailInput.addEventListener('input', () => {
-  document.querySelector(".error-message").style.display = "none";
+  document.querySelector(".error-message").classList.remove('show');
   emailField.classList.remove("empty");
 })
 passwordInput.addEventListener('input', () => {
-  document.querySelector(".error-message").style.display = "none";
+  document.querySelector(".error-message").classList.remove('show');
   passwordField.classList.remove("empty");
 })
 

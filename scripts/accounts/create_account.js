@@ -1,3 +1,5 @@
+import { addUser } from "../../data/user.js";
+
 const fullNameInput = document.querySelector(".full-name");
 const emailInput = document.querySelector(".email");
 const passwordInput = document.querySelector(".password");
@@ -54,6 +56,19 @@ createAccountButton.addEventListener("click", () => {
   } else {
     document.querySelector(".error-message").classList.add("show");
   }
+  const user = {
+    fullName: fullNameInput.value,
+    email: emailInput.value,
+    password: passwordInput.value,
+    address: {
+      address : []
+    },
+    orders: {
+      orders: []
+    }
+  }
+  addUser(user)
+  window.location.href = '../../glam_market.html'
 });
 fullNameInput.addEventListener("input", () => {
   fullNameField.classList.remove("empty");
