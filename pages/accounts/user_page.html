@@ -3,15 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="../../styles/components/headers/main_header.css">
-    <link rel="stylesheet" href="../../styles/pages/user_page.css">
-    <title>Your Page</title>
+    <link
+      rel="stylesheet"
+      href="../../styles/components/headers/main_header.css"
+    />
+    <link rel="stylesheet" href="../../styles/pages/user_page.css" />
+    <title></title>
   </head>
   <body>
     <header>
       <div class="header-up">
         <div class="header-left">
-          <a href="glam_market.html">
+          <a href="../../glam_market.html">
             <img src="/assets/images/icons/glam-logo.svg" alt=""
           /></a>
         </div>
@@ -27,13 +30,13 @@
         </form>
         <div class="search-results"></div>
         <div class="header-right">
-          <a href="/pages/return_orders.html" class="returns-order">
+          <a href="../../pages/return_orders.html" class="returns-order">
             <span class="return">Returns</span>
             <span class="order">& Order</span></a
           >
 
           <div class="cart-profile">
-            <a href="pages/cart_items.html" class="cart">
+            <a href="../../pages/cart_items.html" class="cart">
               <img src="/assets/images/icons/main-cart.svg" alt="" />
               <span class="cart-ammount"></span>
             </a>
@@ -82,7 +85,7 @@
           >
           <a href="" class="addresses"
             ><img src="../../assets/images/icons/location.svg" alt="" />My
-            Addresswa</a
+            Address</a
           >
           <a href="" class="change-password"
             ><img src="../../assets/images/icons/lock.svg" alt="" />Change
@@ -167,5 +170,22 @@
         </div>
       </div>
     </div>
+    <div class="logout-overlay">
+      <div class="logout-popup">
+        <img src="../../assets/images/icons/logout.svg" alt="" />
+
+        <div class="popup-title">Are you sure you want to log out?</div>
+
+        <div class="popup-message">
+          You'll need to log in again to access your account.
+        </div>
+
+        <div class="popup-actions">
+          <button class="cancel-logout">Cancel</button>
+          <button class="confirm-logout">Yes, Logout</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="../../scripts/accounts/user_page.js"></script>
   </body>
 </html>

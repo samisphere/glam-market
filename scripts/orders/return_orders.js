@@ -3,10 +3,41 @@ import { getOrderIndex, orders } from "../../data/order.js";
 import { getProduct } from "../../data/products.js";
 import { loadSearch } from "../search/search.js";
 
+const loggedInUser = JSON.parse(sessionStorage.getItem("loggedInUser"));
+const [firstName, lastName] = loggedInUser.fullName.split(" ");
+if (!loggedInUser) {
+  const emptyOrderHtml = `
+   <img src="/assets/images/illustrations/not_logged_in_cat.svg" alt="" />
+    <h2>You are not logged in!</h2>
+    <p>
+      You didn't log in. <br />Once you log in,
+      your order history will appear here.
+    </p>
+    <a href="../../pages/accounts/login.html" class="shop-now-button">
+      Go to Login
+    </a>
+   `;
+  document.querySelector(".page-tittle").style.display = "none";
+  document.querySelector(".empty-orders-container").innerHTML = emptyOrderHtml;
+  document.querySelector(".empty-orders-container").style.display = "flex";
+}
 if (orders.length === 0) {
   document.querySelector(".page-tittle").style.display = "none";
   document.querySelector(".empty-orders-container").style.display = "flex";
-} else {
+}
+if (loggedInUser && orders.length > 0) {
+  document.querySelector(".profile-container").innerHTML = `
+    <a href="/pages/accounts/user_page.html" class="profile">
+       <img class="profile-img" src="/assets/images/icons/logged_user.svg" alt="" />
+    </a>
+    <span class="profile-name">${firstName}</span>
+     <img
+      class="dropdown-icon"
+      src="/assets/images/icons/drop-down.svg"
+      alt=""
+    />
+    `;
+
   document.querySelector(".page-tittle").style.display = "block";
   document.querySelector(".empty-orders-container").style.display = "none";
 
@@ -42,7 +73,7 @@ if (orders.length === 0) {
           <div class="product-status">${item.status}</div>
         </div>
       </div>
-       ${index !== order.items.length - 1 ? '<div class="divider"></div>' : ''}
+       ${index !== order.items.length - 1 ? '<div class="divider"></div>' : ""}
     `;
       });
 
@@ -76,14 +107,13 @@ if (orders.length === 0) {
 
   document.querySelector(".orders-grid").innerHTML = orderContainerHtml;
 }
-updateCartQunatity()
-loadSearch()
-document.querySelector('.orders-grid').addEventListener('click', (event) => {
-  const button = event.target.closest('.order-details');
+updateCartQunatity();
+loadSearch();
+document.querySelector(".orders-grid").addEventListener("click", (event) => {
+  const button = event.target.closest(".order-details");
   if (!button) return;
   const orderId = button.dataset.orderId;
-  const orderIndex = getOrderIndex(orderId)
+  const orderIndex = getOrderIndex(orderId);
   if (orderIndex === -1) return;
   window.location.href = `order_id_details.html?orderIndex=${orderIndex}`;
-
 });

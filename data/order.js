@@ -7,6 +7,7 @@ export function resetItems() {
 }
 
 export function addToOrders(
+  userId,
   totalItems,
   totalItemsCost,
   shippingCost,
@@ -20,6 +21,7 @@ export function addToOrders(
 
   orders.push({
     id: orderId,
+    userId: userId,
     orderDate: orderDateString,
     totalItems: totalItems,
     items: items,

@@ -88,12 +88,15 @@ body {
   width: 100%;
   gap: 12px;
 }
-.cat-message img {
+.cat-decoration{
   width: 220px;
   height: auto;
   object-fit: contain;
   image-rendering: pixelated;
   flex-shrink: 0;
+}
+.cash-flying{
+  width: 50px;
 }
 .cat-message {
   display: flex;

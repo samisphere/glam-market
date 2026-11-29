@@ -65,16 +65,15 @@ document.querySelectorAll(".add-to-cart").forEach((addCartButton) => {
 
 loadSearch();
 
-//forlogged in user
+//for logged in user
 const loggedInUser = JSON.parse(sessionStorage.getItem("loggedInUser"));
-console.log(loggedInUser);
 
 const profileContainer = document.querySelector(".profile-container");
 
 if (loggedInUser) {
   const [firstName, lastName] = loggedInUser.fullName.split(" ");
   profileContainer.innerHTML = `
-    <a href="/pages/accounts/login.html" class="profile">
+    <a href="/pages/accounts/user_page.html" class="profile">
        <img class="profile-img" src="/assets/images/icons/logged_user.svg" alt="" />
     </a>
     <span class="profile-name">${firstName}</span>

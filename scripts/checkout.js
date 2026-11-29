@@ -8,6 +8,7 @@ import { addItems, addToOrders, orders } from "../data/order.js";
 if (cart.length === 0) {
   window.location.href = 'cart_items.html'
 }
+const loggedInUser = JSON.parse(sessionStorage.getItem('loggedInUser'))
 
 let itemsSummary = "";
 let totalItemCost = 0;
@@ -159,6 +160,7 @@ document.querySelector(".place-order-button").addEventListener("click", () => {
     const formattedTotalCost = formatCurrency(totalCost);
     const paymentMethod = getPaymentMethod();
     addToOrders(
+      loggedInUser.id,
       totalQuantity,
       formattedTotalItemCost,
       formattedShippingCost,

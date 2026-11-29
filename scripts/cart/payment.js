@@ -2,10 +2,12 @@ import { cart } from "../../data/cart.js";
 import { getDeliveryOption } from "../../data/delivery_options.js";
 import { getProduct } from "../../data/products.js";
 import { formatCurrency } from "../utils/money.js";
-import { addItems, addToOrders, orders, resetItems } from "../../data/order.js";
+import { addItems, resetItems } from "../../data/order.js";
 import { renderOrderSummary } from "./order_summary.js";
 
 const checkoutButton = document.querySelector(".checkout-button");
+const loggedInUser = JSON.parse(sessionStorage.getItem("loggedInUser"));
+
 let totalItemsCost;
 let shippingCost;
 let totalCost;
@@ -35,7 +37,7 @@ export function renderPaymentService() {
   shippingCost = Number(formatCurrency(shippingCost));
   totalCost = totalItemsCost + shippingCost;
   document.querySelector(".total-items-price").textContent =
-    `QAR ${totalItemsCost.toFixed((2))}`;
+    `QAR ${totalItemsCost.toFixed(2)}`;
   document.querySelector(".shipping-price").textContent =
     `QAR ${shippingCost.toFixed(2)}`;
   document.querySelector(".total-price").textContent = `QAR ${totalCost}`;
@@ -53,5 +55,13 @@ checkoutButton.addEventListener("click", () => {
   if (cart.length === 0) {
     return;
   }
-  window.location.href = "checkout.html";
+  if (!loggedInUser) {
+    document.querySelector('.login-overlay').style.display = 'flex'
+    document.querySelector('.cancel-login').addEventListener('click', () => {
+      document.querySelector('.login-overlay').style.display = 'none'
+    })
+  }
+  if (loggedInUser && cart.length > 0) {
+    window.location.href = "checkout.html";
+  }
 });

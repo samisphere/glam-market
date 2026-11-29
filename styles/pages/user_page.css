@@ -145,7 +145,7 @@
 }
 
 .account-navigations nav .logout:hover {
-  background-color: #fff0ef;
+  background-color: var(--hover);
 }
 /* RIGHT CONTENT */
 
@@ -505,4 +505,79 @@
   .recent-orders-header {
     font-size: 18px;
   }
+}
+
+
+/* logout */
+.logout-overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(29, 27, 32, 0.25);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  z-index: 1000;
+}
+.logout-popup {
+  width: 380px;
+  max-width: calc(100% - 40px);
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  box-sizing: border-box;
+  border: 1px solid var(--border-bottom);
+  border-radius: 18px;
+  background-color: var(--input-box-background);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  text-align: center;
+}
+
+.logout-popup > img {
+  width: 45px;
+  height: 45px;
+}
+
+.popup-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--important-text);
+}
+
+.popup-message {
+  font-size: 14px;
+  color: var(--gray-text);
+  line-height: 1.5;
+}
+
+.popup-actions {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.popup-actions button {
+  flex: 1;
+  padding: 11px 8px;
+  border-radius: 9px;
+  font-family: "Quicksand", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cancel-logout {
+  background-color: white;
+  border: 1px solid var(--input-box-border);
+  color: var(--default-text-color);
+}
+
+.confirm-logout {
+  background-color: var(--button-color);
+  border: 1px solid var(--important-icon-color);
+  color: var(--important-text);
 }
