@@ -1,85 +1,73 @@
-.login-overlay {
+/* logout */
+.logout-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(29, 27, 32, 0.45);
-  backdrop-filter: blur(5px);
-
   display: none;
-  justify-content: center;
   align-items: center;
-
+  justify-content: center;
+  background-color: rgba(29, 27, 32, 0.25);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   z-index: 1000;
 }
-
-.login-popup {
-  width: 420px;
-  max-width: 90%;
+.logout-popup {
+  width: 380px;
+  max-width: calc(100% - 40px);
   padding: 30px;
-  background: var(--header-background);
-  border: 1px solid var(--border-bottom);
-  border-radius: 20px;
-
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 15px;
+  box-sizing: border-box;
+  border: 1px solid var(--border-bottom);
+  border-radius: 18px;
+  background-color: var(--input-box-background);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
   text-align: center;
-
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
 }
 
-.login-illustration {
-  width: 130px;
-  height: 110px;
-  object-fit: contain;
-  margin-bottom: 15px;
+.logout-popup > img {
+  width: 100px;
+  height: 100px;
 }
 
-.login-popup-title {
-  font-size: 23px;
+.popup-title {
+  font-size: 20px;
   font-weight: 700;
   color: var(--important-text);
-  margin-bottom: 10px;
 }
 
-.login-popup-message {
-  font-size: 15px;
-  line-height: 1.6;
+.popup-message {
+  font-size: 14px;
   color: var(--gray-text);
-  margin-bottom: 25px;
+  line-height: 1.5;
 }
 
-.login-popup-buttons {
+.popup-actions {
   display: flex;
   gap: 12px;
   width: 100%;
+  margin-top: 10px;
 }
 
-.login-popup-buttons button,
-.login-popup-buttons a {
+.popup-actions button {
   flex: 1;
-  padding: 12px;
-  border-radius: 10px;
-  font-family: "Quicksand";
-  font-size: 15px;
+  padding: 11px 8px;
+  border-radius: 9px;
+  font-family: "Quicksand", sans-serif;
+  font-size: 14px;
   font-weight: 700;
-  text-align: center;
-  text-decoration: none;
   cursor: pointer;
 }
 
-.cancel-login {
-  background: transparent;
+.cancel-logout {
+  background-color: white;
   border: 1px solid var(--input-box-border);
-  color: var(--important-text);
+  color: var(--default-text-color);
 }
 
-.go-to-login {
-  background: var(--button-color);
-  border: 1px solid var(--button-color);
+.confirm-logout {
+  background-color: var(--button-color);
+  border: 1px solid var(--important-icon-color);
   color: var(--important-text);
-}
-
-.cancel-login:hover,
-.go-to-login:hover {
-  background: var(--hover);
 }

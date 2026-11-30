@@ -56,99 +56,6 @@
   color: var(--default-text-color);
 }
 
-/* ACCOUNT SIDEBAR */
-
-.account-navigations {
-  width: 25%;
-  max-width: 250px;
-  min-width: 220px;
-  flex-shrink: 0;
-  padding: 18px 20px;
-  box-sizing: border-box;
-  border-radius: 12px;
-
-  background-color: var(--header-background);
-  background-image: url("../../assets/images/backgrounds/account_nav_background.svg");
-  background-size: cover;
-  background-position: center;
-}
-
-.navigation-title {
-  font-size: 25px;
-  font-weight: 700;
-  margin-bottom: 28px;
-}
-
-/* SIDEBAR NAVIGATION */
-
-.account-navigations nav {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.account-navigations nav a,
-.account-navigations nav button {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  min-height: 47px;
-  padding: 10px 12px;
-
-  border: none;
-  border-radius: 8px;
-  background-color: transparent;
-
-  font-family: "Quicksand", sans-serif;
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--default-text-color);
-  text-decoration: none;
-
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-.account-navigations nav a img,
-.account-navigations nav button img {
-  width: 22px;
-  height: 22px;
-  object-fit: contain;
-}
-
-/* HOVER EFFECT */
-
-.account-navigations nav a:hover {
-  background-color: var(--hover);
-}
-
-/* ACTIVE NAVIGATION */
-
-.account-navigations nav .overview {
-  background-color: var(--hover);
-}
-
-/* SEPARATOR */
-
-.seperator {
-  height: 1px;
-  width: 85%;
-  margin: 12px auto;
-  background-color: var(--border-bottom);
-}
-
-/* LOGOUT */
-
-.account-navigations nav .logout {
-  color: #e52c3a;
-}
-
-.account-navigations nav .logout:hover {
-  background-color: var(--hover);
-}
-/* RIGHT CONTENT */
-
 .home-page {
   flex: 1;
   min-width: 0;
@@ -157,55 +64,7 @@
   gap: 16px;
 }
 
-/* WELCOME BANNER */
 
-.welcome-header {
-  min-height: 175px;
-  display: flex;
-  align-items: center;
-  gap: 40px;
-  padding: 20px 30px;
-  box-sizing: border-box;
-
-  border-radius: 12px;
-
-  background-color: var(--header-background);
-  background-image: url("../../assets/images/backgrounds/account_welcome_background.svg");
-  background-size: cover;
-  background-position: center;
-}
-
-.welcome-header > img {
-  width: 190px;
-  height: 150px;
-  object-fit: contain;
-}
-
-.welcome-messages {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.welcome-title {
-  font-size: 36px;
-  font-weight: 700;
-  color: var(--important-text);
-}
-
-.welcome-subtitle {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 22px;
-  font-weight: 700;
-}
-
-.welcome-subtitle img {
-  width: 22px;
-  height: 22px;
-  object-fit: contain;
-}
 /* NAVIGATION CARDS CONTAINER */
 
 .navigations-container {
@@ -291,6 +150,7 @@
   font-size: 22px;
   font-weight: 700;
   color: var(--important-text);
+  
 }
 
 /* VIEW ALL */
@@ -507,77 +367,3 @@
   }
 }
 
-
-/* logout */
-.logout-overlay {
-  position: fixed;
-  inset: 0;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  background-color: rgba(29, 27, 32, 0.25);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
-  z-index: 1000;
-}
-.logout-popup {
-  width: 380px;
-  max-width: calc(100% - 40px);
-  padding: 30px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 15px;
-  box-sizing: border-box;
-  border: 1px solid var(--border-bottom);
-  border-radius: 18px;
-  background-color: var(--input-box-background);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
-  text-align: center;
-}
-
-.logout-popup > img {
-  width: 45px;
-  height: 45px;
-}
-
-.popup-title {
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--important-text);
-}
-
-.popup-message {
-  font-size: 14px;
-  color: var(--gray-text);
-  line-height: 1.5;
-}
-
-.popup-actions {
-  display: flex;
-  gap: 12px;
-  width: 100%;
-  margin-top: 10px;
-}
-
-.popup-actions button {
-  flex: 1;
-  padding: 11px 8px;
-  border-radius: 9px;
-  font-family: "Quicksand", sans-serif;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.cancel-logout {
-  background-color: white;
-  border: 1px solid var(--input-box-border);
-  color: var(--default-text-color);
-}
-
-.confirm-logout {
-  background-color: var(--button-color);
-  border: 1px solid var(--important-icon-color);
-  color: var(--important-text);
-}

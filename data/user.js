@@ -19,6 +19,23 @@ class User {
     const [firstName, lastName] = this.fullName.split(" ");
     return firstName.charAt(0).toUpperCase() + firstName.slice(1);
   }
+  getFullName() {
+    const [firstName, lastName] = this.fullName.split(" ");
+    if (!lastName) {
+      return firstName.charAt(0).toUpperCase() + firstName.slice(1);
+    } else {
+      return `${firstName.charAt(0).toUpperCase() + firstName.slice(1)} ${lastName.charAt(0).toUpperCase() + lastName.slice(1)}`;
+    }
+  }
+  getEmail() {
+    return this.email
+  }
+  setFullName(fullname) {
+    this.fullName = fullname
+  }
+  setEmail(email) {
+    this.email = email
+  }
 }
 let users = [];
 loadUsers();
@@ -65,4 +82,19 @@ export function addUser(user) {
     },
   });
   saveToStorage();
+}
+export function updateUser(user, fullName, email) {
+  user.setFullName(fullName)
+  user.setEmail(email)
+  saveToStorage()
+}
+export function deleteUser(user) {
+  const newUsers = []
+  users.forEach((matchedUser) => {
+    if (matchedUser.id !== user.id) {
+      newUsers.push(matchedUser)
+    }
+  })
+  users = newUsers
+  saveToStorage()
 }

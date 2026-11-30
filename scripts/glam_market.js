@@ -1,5 +1,6 @@
 import { cart, addToCart, updateCartQunatity } from "../data/cart.js";
 import { products } from "../data/products.js";
+import { getUser } from "../data/user.js";
 import { loadSearch } from "./search/search.js";
 let productsHTML = "";
 products.forEach((product) => {
@@ -71,17 +72,17 @@ const loggedInUser = JSON.parse(sessionStorage.getItem("loggedInUser"));
 const profileContainer = document.querySelector(".profile-container");
 
 if (loggedInUser) {
-  const [firstName, lastName] = loggedInUser.fullName.split(" ");
+  const matchedUser = getUser(loggedInUser.email, loggedInUser.password)
   profileContainer.innerHTML = `
     <a href="/pages/accounts/user_page.html" class="profile">
-       <img class="profile-img" src="/assets/images/icons/logged_user.svg" alt="" />
-    </a>
-    <span class="profile-name">${firstName}</span>
+       <img class="profile-img" src="/assets/images/icons/logged_user.svg" alt="" />   
+    <span class="profile-name">${matchedUser.getFirstName()}</span>
      <img
       class="dropdown-icon"
       src="/assets/images/icons/drop-down.svg"
       alt=""
     />
+    </a>
     `;
 } else {
   profileContainer.innerHTML = `

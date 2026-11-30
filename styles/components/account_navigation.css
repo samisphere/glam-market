@@ -1,0 +1,216 @@
+/* ACCOUNT SIDEBAR */
+
+.account-navigations {
+  width: 25%;
+  max-width: 250px;
+  min-width: 220px;
+  flex-shrink: 0;
+  padding: 18px 20px;
+  box-sizing: border-box;
+  border-radius: 12px;
+
+  background-color: var(--header-background);
+  background-image: url("../../assets/images/backgrounds/account_nav_background.svg");
+  background-size: cover;
+  background-position: center;
+}
+
+.navigation-title {
+  font-size: 25px;
+  font-weight: 700;
+  margin-bottom: 28px;
+}
+
+/* SIDEBAR NAVIGATION */
+
+.account-navigations nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.account-navigations nav a,
+.account-navigations nav button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 47px;
+  padding: 10px 12px;
+
+  border: none;
+  border-radius: 8px;
+  background-color: transparent;
+
+  font-family: "Quicksand", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--default-text-color);
+  text-decoration: none;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.account-navigations nav a img,
+.account-navigations nav button img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+/* HOVER EFFECT */
+
+.account-navigations nav a:hover {
+  background-color: var(--hover);
+}
+
+/* ACTIVE NAVIGATION */
+
+.account-navigations nav .active {
+  background-color: var(--hover);
+}
+
+/* SEPARATOR */
+
+.seperator {
+  height: 1px;
+  width: 85%;
+  margin: 12px auto;
+  background-color: var(--border-bottom);
+}
+
+/* LOGOUT */
+
+.account-navigations nav .logout {
+  color: #e52c3a;
+}
+
+.account-navigations nav .logout:hover {
+  background-color: var(--hover);
+}
+/* WELCOME BANNER */
+
+.welcome-header {
+  min-height: 175px;
+  display: flex;
+  align-items: center;
+  padding: 10px 60px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  background-color: var(--header-background);
+  background-image: url("../../assets/images/backgrounds/account_welcome_background.svg");
+  background-size: cover;
+  background-position: center;
+}
+
+.welcome-header > img {
+  width: 190px;
+  height: 150px;
+  object-fit: contain;
+}
+
+.welcome-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-left: 20px;
+}
+
+.welcome-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--important-text);
+}
+
+.welcome-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--gray-text);
+}
+
+.welcome-subtitle img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+@media (max-width: 1000px) {
+
+  .account-navigations {
+    min-width: 190px;
+    width: 23%;
+    padding: 15px 12px;
+  }
+
+  .navigations-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .welcome-header {
+    gap: 20px;
+  }
+
+  .welcome-title {
+    font-size: 29px;
+  }
+
+  .welcome-subtitle {
+    font-size: 17px;
+  }
+
+  .product-status-details {
+    gap: 7px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+  .main {
+    flex-direction: column;
+    padding: 10px;
+  }
+
+  .account-navigations {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+
+  .account-navigations nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .account-navigations nav .seperator {
+    display: none;
+  }
+
+  .welcome-header {
+    min-height: 140px;
+    padding: 15px;
+    gap: 12px;
+  }
+
+  .welcome-header > img {
+    width: 110px;
+    height: 110px;
+  }
+
+  .welcome-title {
+    font-size: 23px;
+  }
+
+  .welcome-subtitle {
+    font-size: 14px;
+  }
+
+  .navigations-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}

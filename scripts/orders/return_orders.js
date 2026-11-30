@@ -4,7 +4,7 @@ import { getProduct } from "../../data/products.js";
 import { loadSearch } from "../search/search.js";
 
 const loggedInUser = JSON.parse(sessionStorage.getItem("loggedInUser"));
-const [firstName, lastName] = loggedInUser.fullName.split(" ");
+
 if (!loggedInUser) {
   const emptyOrderHtml = `
    <img src="/assets/images/illustrations/not_logged_in_cat.svg" alt="" />
@@ -26,16 +26,18 @@ if (orders.length === 0) {
   document.querySelector(".empty-orders-container").style.display = "flex";
 }
 if (loggedInUser && orders.length > 0) {
+  const [firstName, lastName] = loggedInUser.fullName.split(" ");
   document.querySelector(".profile-container").innerHTML = `
     <a href="/pages/accounts/user_page.html" class="profile">
        <img class="profile-img" src="/assets/images/icons/logged_user.svg" alt="" />
-    </a>
+    
     <span class="profile-name">${firstName}</span>
      <img
       class="dropdown-icon"
       src="/assets/images/icons/drop-down.svg"
       alt=""
     />
+    </a>
     `;
 
   document.querySelector(".page-tittle").style.display = "block";

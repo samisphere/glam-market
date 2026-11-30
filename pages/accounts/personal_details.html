@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="../../styles/components/headers/main_header.css"
+    />
+    <link
+      rel="stylesheet"
+      href="../../styles/components/account_navigation.css"
+    />
+    <link rel="stylesheet" href="../../styles/pages/personal_details.css" />
+    <link rel="stylesheet" href="../../styles/components/login_card.css" />
+    <title></title>
+  </head>
+  <body>
+    <header>
+      <div class="header-up">
+        <div class="header-left">
+          <a href="../../glam_market.html">
+            <img src="/assets/images/icons/glam-logo.svg" alt=""
+          /></a>
+        </div>
+        <form class="header-middle">
+          <input
+            class="search-input"
+            type="text"
+            placeholder="search items ..."
+          />
+          <button type="submit" class="search-button">
+            <img src="/assets/images/icons/search.svg" alt="" />
+          </button>
+        </form>
+        <div class="search-results"></div>
+        <div class="header-right">
+          <a href="../../pages/return_orders.html" class="returns-order">
+            <span class="return">Returns</span>
+            <span class="order">& Order</span></a
+          >
+
+          <div class="cart-profile">
+            <a href="../../pages/cart_items.html" class="cart">
+              <img src="/assets/images/icons/main-cart.svg" alt="" />
+              <span class="cart-ammount"></span>
+            </a>
+            <div class="cart-profile-seperator"></div>
+            <div class="profile-container">
+              <a href="/pages/accounts/login.html" class="profile">
+                <img src="/assets/images/icons/user.svg" alt="" />
+              </a>
+            </div>
+          </div>
+          <div class="bowtie-icon">
+            <img src="/assets/images/illustrations/bow-tie.svg" alt="" />
+          </div>
+        </div>
+      </div>
+      <div class="header-nav">
+        <a href="../../glam_market.html">Home</a>
+        <a href="/pages/shop.html">Shop</a>
+        <a href="">Contact</a>
+
+        <div class="cat-decoration">
+          <img
+            class="cat-nav-body"
+            src="/assets/images/illustrations/cat-nav-body.svg"
+            alt=""
+          />
+        </div>
+      </div>
+    </header>
+    <div class="main">
+      <div class="account-navigations">
+        <div class="navigation-title">My Account</div>
+        <nav>
+          <a href="user_page.html" class="overview"
+            ><img src="../../assets/images/icons/home.svg" alt="" />Overview</a
+          >
+          <a href="personal_details.html" class="user-details active"
+            ><img
+              src="../../assets/images/icons/user_profile.svg"
+              alt=""
+            />Personal Details</a
+          >
+          <a href="" class="orders"
+            ><img src="../../assets/images/icons/orders.svg" alt="" />My
+            Orders</a
+          >
+          <a href="" class="addresses"
+            ><img src="../../assets/images/icons/location.svg" alt="" />My
+            Address</a
+          >
+          <a href="" class="change-password"
+            ><img src="../../assets/images/icons/lock.svg" alt="" />Change
+            Password</a
+          >
+          <div class="seperator"></div>
+          <button class="logout">
+            <img src="../../assets/images/icons/logout.svg" alt="" />Logout
+          </button>
+        </nav>
+      </div>
+      <div class="home-page">
+        <div class="welcome-header">
+          <img src="../../assets/images/icons/user_profile.svg" alt="" />
+          <div class="welcome-messages">
+            <div class="welcome-title">Samia Hasan</div>
+            <div class="welcome-subtitle">
+              Manage your personal information and account settings.
+              <img src="../../assets/images/icons/heart.svg" alt="" />
+            </div>
+          </div>
+        </div>
+        <div class="account-details">
+          <div class="account-details-title">Account Details</div>
+          <div class="account-details-container">
+            <div class="account-information-container">
+              <div class="account-informations">
+                <div class="field-name">FULL NAME</div>
+                <div class="field-value name-field-value">Samia Hasan</div>
+              </div>
+              <div class="account-informations">
+                <div class="field-name">EMAIL</div>
+                <div class="field-value email-field-value">raisa@gmail.com</div>
+              </div>
+            </div>
+            <div class="account-action-container">
+              <img
+                src="../../assets/images/illustrations/cat_reading.svg"
+                alt=""
+              />
+              <button class="action-button edit-button">
+                <img src="../../assets/images/icons/edit_icon.svg" alt="" />
+                Edit
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="account-management">
+          <div class="account-management-title">Account Management</div>
+          <div class="account-management-container">
+            <div class="management-details">
+              <div class="management-title">
+                <img src="../../assets/images/icons/trash_red.svg" alt="" />
+                Delete Account
+              </div>
+              <div class="management-subtitle">
+                Permanently delete your Glam Market account and associated
+                account information.
+              </div>
+            </div>
+            <div class="management-action-container">
+              <img src="../../assets/images/illustrations/sad_cat.svg" alt="" />
+              <button class="action-button delete-button">
+                <img src="../../assets/images/icons/trash.svg" alt="" />
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="delete-overlay">
+      <div class="delete-popup">
+        <img src="../../assets/images/illustrations/delete_sad.svg" alt="" />
+
+        <div class="popup-title">Delete your account?</div>
+
+        <div class="popup-message">
+          Are you sure you want to permanently delete your Glam Market account?
+          This action cannot be undone.
+        </div>
+
+        <div class="popup-actions">
+          <button class="cancel-delete">Cancel</button>
+          <button class="confirm-delete">Yes, Delete</button>
+        </div>
+      </div>
+    </div>
+    <div class="logout-overlay">
+      <div class="logout-popup">
+        <img src="../../assets/images/illustrations/doubtful_cat.svg" alt="" />
+
+        <div class="popup-title">Are you sure you want to log out?</div>
+
+        <div class="popup-message">
+          You'll need to log in again to access your account.
+        </div>
+
+        <div class="popup-actions">
+          <button class="cancel-logout">Cancel</button>
+          <button class="confirm-logout">Yes, Logout</button>
+        </div>
+      </div>
+    </div>
+    <div class="goodbye-overlay">
+      <div class="goodbye-popup">
+        <img src="../../assets/images/illustrations/sayonara.svg" alt="" />
+
+        <div class="goodbye-title">Sayonara .... </div>
+      </div>
+    </div>
+    <script type="module" src="../../scripts/personal_details.js"></script>
+  </body>
+</html>

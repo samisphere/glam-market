@@ -1,0 +1,484 @@
+@font-face {
+  font-family: "Quicksand";
+  src: url("../../../assets/fonts/Quicksand-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Quicksand";
+  src: url("../../../assets/fonts/Quicksand-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Quicksand";
+  src: url("../../../assets/fonts/Quicksand-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Quicksand";
+  src: url("../../../assets/fonts/Quicksand-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+:root {
+  --default-text-color: #1d1b20;
+  --header-background: #fdf5f3;
+  --border-bottom: #e8c5c2;
+  --icon-color: var(--default-text-color);
+  --important-icon-color: #c16b6b;
+  --button-color: #f9ccc4;
+  --important-text: #964040;
+  --input-box-border: #dfc4c1;
+  --input-box-border-focus: #bd7774;
+  --input-box-background: #fffafa;
+  --placeholder: #b3b3b3;
+  --gray-text: #555555;
+  --hover: #f7e1df;
+}
+/* MAIN ACCOUNT LAYOUT */
+
+.main {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  width: 100%;
+  min-height: 670px;
+  padding: 8px;
+  box-sizing: border-box;
+  background-color: var(--input-box-background);
+  font-family: "Quicksand", sans-serif;
+  color: var(--default-text-color);
+}
+
+.home-page {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.account-details {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 8px 12px;
+}
+
+.account-details-title,
+.account-management-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--important-text);
+}
+
+.account-details-container {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.account-information-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-width: 0;
+}
+
+.account-informations {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background-color: #fbedeb;
+}
+
+.field-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gray-text);
+}
+
+.field-value {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--default-text-color);
+}
+.form-field {
+  position: relative;
+  width: 100%;
+  height: 65px;
+  padding: 15px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+
+  background-color: var(--input-box-background);
+  border: 1px solid var(--input-box-border);
+  border-radius: 15px;
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+/* ==============================
+   FLOATING LABEL
+================================= */
+
+.field-label {
+  position: absolute;
+  top: -10px;
+  left: 16px;
+  z-index: 1;
+
+  padding: 0 7px;
+  background-color: var(--input-box-background);
+
+  color: var(--default-text-color);
+  font-family: "Quicksand", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* ==============================
+   INPUT TEXT
+================================= */
+
+.form-field input {
+  width: 100%;
+  height: 100%;
+  padding: 10px 0 0;
+  box-sizing: border-box;
+  border: none;
+  outline: none;
+  background: transparent;
+
+  color: var(--default-text-color);
+  font-family: "Quicksand", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.form-field input::placeholder {
+  color: var(--placeholder);
+  opacity: 1;
+}
+
+/* ==============================
+   FOCUS EFFECT
+================================= */
+
+.form-field:focus-within {
+  border-color: var(--input-box-border-focus);
+}
+
+.account-action-container {
+  width: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.account-action-container > img {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+}
+
+.action-button {
+  width: 100%;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--button-color);
+  color: var(--default-text-color);
+  font-family: "Quicksand", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.action-button img {
+  width: 19px;
+  height: 19px;
+}
+
+.action-button:hover {
+  background-color: var(--hover);
+  transform: translateY(-2px);
+}
+
+.account-management {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 8px 12px;
+}
+
+.account-management-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 145px;
+  padding: 15px 25px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  background-color: #fbedeb;
+}
+
+.management-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.management-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--default-text-color);
+}
+
+.management-title img {
+  width: 22px;
+  height: 22px;
+}
+
+.management-subtitle {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gray-text);
+}
+
+.management-action-container {
+  width: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.management-action-container > img {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+}
+
+.management-action-container .action-button {
+  background-color: #9b1717;
+  color: white;
+}
+
+.management-action-container .action-button:hover {
+  background-color: #7f1010;
+}
+
+@media (max-width: 850px) {
+  .welcome-header {
+    padding: 15px 25px;
+    gap: 20px;
+  }
+
+  .welcome-header > img {
+    width: 120px;
+    height: 120px;
+  }
+
+  .welcome-title {
+    font-size: 26px;
+  }
+
+  .account-details-container {
+    align-items: flex-start;
+  }
+
+  .account-action-container {
+    width: 130px;
+  }
+
+  .account-action-container > img {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+@media (max-width: 600px) {
+  .account-details-container {
+    flex-direction: column;
+  }
+
+  .account-information-container {
+    width: 100%;
+  }
+
+  .account-action-container {
+    width: 100%;
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+
+  .account-action-container > img {
+    display: none;
+  }
+
+  .account-action-container .action-button {
+    width: 130px;
+  }
+
+  .account-management-container {
+    align-items: flex-start;
+    padding: 15px;
+  }
+
+  .management-subtitle {
+    line-height: 1.5;
+  }
+
+  .management-action-container {
+    width: 95px;
+  }
+
+  .management-action-container > img {
+    width: 75px;
+    height: 75px;
+  }
+
+  .management-action-container .action-button {
+    font-size: 13px;
+  }
+}
+/* delete */
+.delete-overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(29, 27, 32, 0.25);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  z-index: 1000;
+}
+.delete-popup {
+  width: 380px;
+  max-width: calc(100% - 40px);
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  box-sizing: border-box;
+  border: 1px solid var(--border-bottom);
+  border-radius: 18px;
+  background-color: var(--input-box-background);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  text-align: center;
+}
+
+.delete-popup > img {
+  width: 100px;
+  height: 100px;
+}
+
+.popup-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--important-text);
+}
+
+.popup-message {
+  font-size: 14px;
+  color: var(--gray-text);
+  line-height: 1.5;
+}
+
+.popup-actions {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.popup-actions button {
+  flex: 1;
+  padding: 11px 8px;
+  border-radius: 9px;
+  font-family: "Quicksand", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cancel-delete {
+  background-color: white;
+  border: 1px solid var(--input-box-border);
+  color: var(--default-text-color);
+}
+
+.confirm-delete {
+  background-color: var(--button-color);
+  border: 1px solid var(--important-icon-color);
+  color: var(--important-text);
+}
+
+/* goodbye */
+.goodbye-overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(29, 27, 32, 0.25);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  z-index: 1000;
+}
+.goodbye-popup {
+  width: 380px;
+  max-width: calc(100% - 40px);
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  box-sizing: border-box;
+  border: 1px solid var(--border-bottom);
+  border-radius: 18px;
+  background-color: var(--input-box-background);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  text-align: center;
+}
+
+.goodbye-popup > img {
+  width: 100px;
+  height: 100px;
+}
+
+.goodbye-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--gray-text);
+}
+
+
+
