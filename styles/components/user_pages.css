@@ -28,6 +28,7 @@
 
 :root {
   --default-text-color: #1d1b20;
+  --backgorund: #ecc1c13d;
   --header-background: #fdf5f3;
   --border-bottom: #e8c5c2;
   --icon-color: var(--default-text-color);

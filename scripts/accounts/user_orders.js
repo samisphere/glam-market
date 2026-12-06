@@ -13,7 +13,10 @@ logout()
 updatePageHeader()
 
 const loggedInUser = JSON.parse(sessionStorage.getItem("loggedInUser"));
-const matchedUser= getUser(loggedInUser.email, loggedInUser.password)
+const matchedUser = getUser(loggedInUser.email, loggedInUser.password)
+
+const welcomeTitle = document.querySelector(".welcome-title");
+ welcomeTitle.innerHTML = `${matchedUser.getFullName()}'s Orders`;
 if (orders.length === 0) {
   document.querySelector(".page-details-title").style.display = "none";
   document.querySelector(".empty-orders-container").style.display = "flex";

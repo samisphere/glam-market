@@ -1,5 +1,5 @@
 import { updateCartQunatity } from "../../data/cart.js";
-import { deleteUser, getUser, updateUser } from "../../data/user.js";
+import { getUser } from "../../data/user.js";
 import { logout } from "./logout.js";
 import { updatePageHeader } from "./update_page_headings.js";
 import { loadSearch } from "../search/search.js";
@@ -10,6 +10,9 @@ logout();
 updatePageHeader();
 const loggedInUser = JSON.parse(sessionStorage.getItem("loggedInUser"));
 const matchingUser = getUser(loggedInUser.email, loggedInUser.password);
+const welcomeTitle = document.querySelector(".welcome-title");
+welcomeTitle.innerHTML = `${matchingUser.getFullName()}'s Addresses`;
+ 
 const matchingUserAddress = matchingUser.address;
 if (matchingUserAddress.length === 0) {
   document.querySelector(".page-details-title").style.display = "none";
