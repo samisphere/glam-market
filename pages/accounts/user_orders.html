@@ -11,9 +11,10 @@
       rel="stylesheet"
       href="../../styles/components/account_navigation.css"
     />
-    <link rel="stylesheet" href="../../styles/pages/personal_details.css" />
+    <link rel="stylesheet" href="../../styles/components/user_pages.css" />
     <link rel="stylesheet" href="../../styles/components/login_card.css" />
-    <title></title>
+    <link rel="stylesheet" href="../../styles/pages/return_orders.css" />
+    <title>Order History</title>
   </head>
   <body>
     <header>
@@ -76,23 +77,23 @@
         <div class="navigation-title">My Account</div>
         <nav>
           <a href="user_page.html" class="overview"
-            ><img src="../../assets/images/icons/home.svg" alt="" />Overview</a
+            ><img src="../../assets/images/icons/home_colored.svg" alt="" />Overview</a
           >
-          <a href="personal_details.html" class="user-details active"
+          <a href="user_details.html" class="user-details"
             ><img
               src="../../assets/images/icons/user_profile.svg"
               alt=""
             />Personal Details</a
           >
-          <a href="" class="orders"
+          <a href="user_orders.html" class="orders active"
             ><img src="../../assets/images/icons/orders.svg" alt="" />My
             Orders</a
           >
-          <a href="" class="addresses"
+          <a href="user_address.html" class="addresses"
             ><img src="../../assets/images/icons/location.svg" alt="" />My
             Addresses</a
           >
-          <a href="" class="change-password"
+          <a href="user_password.html" class="change-password"
             ><img src="../../assets/images/icons/lock.svg" alt="" />Change
             Password</a
           >
@@ -104,78 +105,29 @@
       </div>
       <div class="home-page">
         <div class="welcome-header">
-          <img src="../../assets/images/icons/user_profile.svg" alt="" />
+          <img src="../../assets/images/icons/orders.svg" alt="" />
           <div class="welcome-messages">
-            <div class="welcome-title">Samia Hasan</div>
+            <div class="welcome-title">My Orders</div>
             <div class="welcome-subtitle">
-              Manage your personal information and account settings.
+              Track your orders
               <img src="../../assets/images/icons/heart.svg" alt="" />
             </div>
           </div>
         </div>
-        <div class="account-details">
-          <div class="account-details-title">Account Details</div>
-          <div class="account-details-container">
-            <div class="account-information-container">
-              <div class="account-informations">
-                <div class="field-name">FULL NAME</div>
-                <div class="field-value name-field-value">Samia Hasan</div>
-              </div>
-              <div class="account-informations">
-                <div class="field-name">EMAIL</div>
-                <div class="field-value email-field-value">raisa@gmail.com</div>
-              </div>
-            </div>
-            <div class="account-action-container">
-              <img
-                src="../../assets/images/illustrations/cat_reading.svg"
-                alt=""
-              />
-              <button class="action-button edit-button">
-                <img src="../../assets/images/icons/edit_icon.svg" alt="" />
-                Edit
-              </button>
-            </div>
-          </div>
+        <div class="page-details">
+          <div class="page-details-title">Order Details</div>
+          <div class="orders-grid"></div>
         </div>
-        <div class="account-management">
-          <div class="account-management-title">Account Management</div>
-          <div class="account-management-container">
-            <div class="management-details">
-              <div class="management-title">
-                <img src="../../assets/images/icons/trash_red.svg" alt="" />
-                Delete Account
-              </div>
-              <div class="management-subtitle">
-                Permanently delete your Glam Market account and associated
-                account information.
-              </div>
-            </div>
-            <div class="management-action-container">
-              <img src="../../assets/images/illustrations/sad_cat.svg" alt="" />
-              <button class="action-button delete-button">
-                <img src="../../assets/images/icons/trash.svg" alt="" />
-                Delete
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="delete-overlay">
-      <div class="delete-popup">
-        <img src="../../assets/images/illustrations/delete_sad.svg" alt="" />
-
-        <div class="popup-title">Delete your account?</div>
-
-        <div class="popup-message">
-          Are you sure you want to permanently delete your Glam Market account?
-          This action cannot be undone.
-        </div>
-
-        <div class="popup-actions">
-          <button class="cancel-delete">Cancel</button>
-          <button class="confirm-delete">Yes, Delete</button>
+        <div class="empty-orders-container">
+          <img src="/assets/images/icons/empty-bag.svg" alt="" />
+          <h2>No orders yet!</h2>
+          <p>
+            You haven't placed any orders yet. <br />Once you make a purchase,
+            your order history will appear here.
+          </p>
+          <a href="../pages/shop.html" class="shop-now-button">
+            Start Shopping
+          </a>
         </div>
       </div>
     </div>
@@ -195,13 +147,6 @@
         </div>
       </div>
     </div>
-    <div class="goodbye-overlay">
-      <div class="goodbye-popup">
-        <img src="../../assets/images/illustrations/sayonara.svg" alt="" />
-
-        <div class="goodbye-title">Sayonara .... </div>
-      </div>
-    </div>
-    <script type="module" src="../../scripts/personal_details.js"></script>
+    <script type="module" src="../../scripts/accounts/user_orders.js"></script>
   </body>
 </html>

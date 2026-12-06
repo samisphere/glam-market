@@ -1,3 +1,5 @@
+import { Address } from "./user_address.js";
+
 class User {
   id;
   fullName;
@@ -7,7 +9,8 @@ class User {
   orders;
 
   constructor(userDetails) {
-    this.id = `#${crypto.randomUUID().slice(0, 5).toUpperCase()}`;
+    this.id =
+      userDetails.id || `#${crypto.randomUUID().slice(0, 5).toUpperCase()}`;
     this.fullName = userDetails.fullName;
     this.email = userDetails.email;
     this.password = userDetails.password;
@@ -28,35 +31,51 @@ class User {
     }
   }
   getEmail() {
-    return this.email
+    return this.email;
   }
   setFullName(fullname) {
-    this.fullName = fullname
+    this.fullName = fullname;
   }
   setEmail(email) {
-    this.email = email
+    this.email = email;
+  }
+  addAddress(addressDetails) {
+    if (this.address.length >= 5) {
+      console.log("Maximum of 5 addresses allowed!");
+      return;
+    }
+    const newAddress = new Address({
+      ...addressDetails,
+      id: this.address.length + 1,
+      userId: this.id,
+    });
+
+    this.address.push(newAddress);
+    saveToStorage();
+  }
+  removeAddress(addressId) {
+    this.address = this.address.filter((address) => address.id !== addressId);
+    saveToStorage();
   }
 }
 let users = [];
 loadUsers();
 function loadUsers() {
-  users =
-    JSON.parse(localStorage.getItem("users")) ||
-    [
-      {
-        id: `#${crypto.randomUUID().toUpperCase()}`,
-        fullName: "Samia Hasan",
-        email: "raisa@gmail.com",
-        password: "1234Raisa",
-        address: {
-          address: [],
-        },
-        orders: {
-          order: [],
-        },
+  users = JSON.parse(localStorage.getItem("users")) || [
+    {
+      id: `#${crypto.randomUUID().toUpperCase()}`,
+      fullName: "Samia Hasan",
+      email: "raisa@gmail.com",
+      password: "1234Raisa",
+      address: {
+        address: [],
       },
-  ]
-  users = users.map((user) => new User(user))
+      orders: {
+        order: [],
+      },
+    },
+  ];
+  users = users.map((user) => new User(user));
 }
 
 function saveToStorage() {
@@ -74,27 +93,23 @@ export function addUser(user) {
     fullName: user.fullName,
     email: user.email,
     password: user.password,
-    address: {
-      address: [],
-    },
-    orders: {
-      order: [],
-    },
+    address: [],
+    orders: [],
   });
   saveToStorage();
 }
 export function updateUser(user, fullName, email) {
-  user.setFullName(fullName)
-  user.setEmail(email)
-  saveToStorage()
+  user.setFullName(fullName);
+  user.setEmail(email);
+  saveToStorage();
 }
 export function deleteUser(user) {
-  const newUsers = []
+  const newUsers = [];
   users.forEach((matchedUser) => {
     if (matchedUser.id !== user.id) {
-      newUsers.push(matchedUser)
+      newUsers.push(matchedUser);
     }
-  })
-  users = newUsers
-  saveToStorage()
+  });
+  users = newUsers;
+  saveToStorage();
 }

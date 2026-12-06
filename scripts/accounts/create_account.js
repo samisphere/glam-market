@@ -60,12 +60,8 @@ createAccountButton.addEventListener("click", () => {
     fullName: fullNameInput.value,
     email: emailInput.value,
     password: passwordInput.value,
-    address: {
-      address : []
-    },
-    orders: {
-      orders: []
-    }
+    addressc: [],
+    orders: []
   }
   addUser(user)
   window.location.href = '../../glam_market.html'

@@ -1,0 +1,368 @@
+/* Address Form */
+.address-form {
+  display: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 30px;
+  row-gap: 20px;
+  margin-top: 16px;
+  width: 100%;
+}
+
+/* Form field containers */
+.address-form > div:not(.address-button) {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* Field titles */
+.address-form > div > div:not(.address-type-options) {
+  color: var(--gray-text);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Input fields */
+.address-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 15px;
+  border: 1px solid rgba(60, 60, 67, 0.3);
+  border-radius: 10px;
+  background-color: transparent;
+  color: var(--default-text-color);
+  font-family: inherit;
+  font-size: 16px;
+  outline: none;
+}
+
+.address-form input::placeholder {
+  color: rgba(60, 60, 67, 0.3);
+  opacity: 1;
+}
+
+.address-form input:focus {
+  border-color: #a14b4b;
+}
+/* Address Type */
+.address-type-form {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+.address-type-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gray-text);
+  margin-bottom: 12px;
+}
+
+.address-type-options {
+  display: flex;
+  gap: 15px;
+  width: 100%;
+}
+
+.address-type-btn {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid rgba(60, 60, 67, 0.3);
+  border-radius: 10px;
+  background-color: transparent;
+  color: var(--default-text-color);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  transition: all 0.2s ease;
+}
+
+/* Selected address type */
+.address-type-btn.active {
+  background-color: #faeeee;
+  border: 1.5px solid #a14b4b;
+  color: #963f3f;
+}
+
+/* Hover */
+.address-type-btn:hover {
+  border-color: #a14b4b;
+}
+
+/* Address type icons */
+.address-type-btn img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+/* Saved Shipping Address */
+.saved-shipping-address {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.saved-address-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 20px;
+  border: 1px solid #d8d2cf;
+  border-radius: 12px;
+  background-color: #fffaf8;
+  margin-bottom: 10px;
+}
+
+/* Location, type and city/zone */
+.saved-country-city-container {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+}
+
+/* Location icon */
+.saved-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;
+  background-color: #f7e9e7;
+  border-radius: 25px;
+}
+
+.saved-icon img {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+}
+.address-button {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.cancel-address,
+.save-address {
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  width: 200px;
+  height: 65px;
+  margin: 0;
+}
+
+.cancel-address {
+  background: transparent;
+  border: 1px solid #9e454b;
+  color: #9e454b;
+}
+.cancel-address:hover {
+  background-color: var(--hover);
+}
+.save-address {
+  background: #9e454b;
+  border: 1px solid #9e454b;
+  color: white;
+}
+.save-address:hover {
+  background-color: var(--hover);
+  color: var(--default-text-color);
+}
+
+/* Address type */
+.address-type {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #555;
+  white-space: nowrap;
+}
+
+.address-type img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+/* Country, city and zone */
+.country-city-zone {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.country-city {
+  font-size: 32px;
+  font-weight: 600;
+  color: #171717;
+}
+
+.zone {
+  font-size: 20px;
+  font-weight: 500;
+  color: #666;
+}
+
+/* Divider */
+.address-divider {
+  width: 100%;
+  height: 1px;
+  background-color: #d8d2cf;
+  margin: 20px 0;
+}
+
+/* Address details */
+.address-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 30px;
+}
+
+.address-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #666;
+}
+
+.address-detail-value {
+  font-size: 18px;
+  font-weight: 500;
+  color: #171717;
+  overflow-wrap: anywhere;
+}
+
+/* Delete button */
+.delete-address-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-end;
+  width: 42px;
+  height: 42px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 8px;
+  background-color: #f7e9e7;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.delete-address-button img {
+  width: 20px;
+  height: 20px;
+}
+
+.delete-address-button:hover {
+  background-color: #efd5d2;
+}
+
+.empty-address-container {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 70px 20px;
+  gap: 18px;
+}
+
+.empty-address-container img {
+  width: 180px;
+  height: 160px;
+  object-fit: contain;
+}
+
+.empty-address-container h2 {
+  font-size: 24px;
+  color: var(--important-text);
+}
+
+.empty-address-container p {
+  max-width: 400px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--gray-text);
+}
+.add-address-button {
+  padding: 12px 28px;
+  background-color: #b65f72;
+  color: white;
+  text-decoration: none;
+  border: none;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+}
+@media (max-width: 768px) {
+  .address-form {
+    grid-template-columns: 1fr;
+    row-gap: 16px;
+  }
+
+  .address-type-form,
+  .address-button {
+    grid-column: 1 / -1;
+  }
+
+  .address-type-options {
+    gap: 8px;
+  }
+
+  .address-type-btn {
+    padding: 12px 8px;
+    font-size: 13px;
+    gap: 6px;
+  }
+
+  .address-type-btn img {
+    width: 17px;
+    height: 17px;
+  }
+
+  .country-city {
+    font-size: 20px;
+  }
+
+  .address-detail {
+    grid-template-columns: 1fr 1fr;
+    font-size: 14px;
+  }
+
+  .address-detail-value {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 400px) {
+  .address-type-options {
+    flex-direction: column;
+  }
+
+  .address-type-btn {
+    width: 100%;
+  }
+}

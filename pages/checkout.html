@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="../styles/pages/checkout.css" />
-    <link rel="stylesheet" href="../styles/components/headers/sub_header.css">
+    <link rel="stylesheet" href="../styles/components/headers/sub_header.css" />
     <title>Checkout</title>
   </head>
   <body>
@@ -30,8 +30,17 @@
         <div class="product-details-cat">
           <div class="product-details-grid"></div>
           <div class="cat-message">
-            Nice Choice! Say 'Goodbye' to your  <img class="cash-flying" src="../assets/images/illustrations/cash_flying.svg" alt="">
-            <img class="cat-decoration" src="/assets/images/illustrations/cat-thumbs-up.svg" alt="" />
+            Nice Choice! Say 'Goodbye' to your
+            <img
+              class="cash-flying"
+              src="../assets/images/illustrations/cash_flying.svg"
+              alt=""
+            />
+            <img
+              class="cat-decoration"
+              src="/assets/images/illustrations/cat-thumbs-up.svg"
+              alt=""
+            />
           </div>
         </div>
       </div>
@@ -66,17 +75,45 @@
         <div class="address-subtitle">Enter your delivery details</div>
 
         <form class="address-form">
-          <!-- <div class="adress-name-form">
-            <div class="adress-name-title">Address Name</div>
+          <div class="address-type-form">
+            <div class="address-type-title">Address Type</div>
+
+            <div class="address-type-options">
+              <button
+                type="button"
+                class="address-type-btn active"
+                data-type="Home"
+              >
+                <img class ="home" src="../assets/images/icons/home_colored.svg" alt="">
+                Home
+              </button>
+
+              <button
+                type="button"
+                class="address-type-btn"
+                data-type="Apartment"
+              >
+                <img class ="apartment"  src="../assets/images/icons/apartment.svg" alt="">
+                Apartment
+              </button>
+
+              <button type="button" class="address-type-btn" data-type="Office">
+                <img class ="office"  src="../assets/images/icons/briefcase.svg" alt="">
+                Office
+              </button>
+            </div>
+          </div>
+          <div class="user-name-form">
+            <div class="user-name-title">Full Name</div>
 
             <input
-              class="adress-name-input"
+              class="user-name-input"
               type="text"
-              placeholder="Home, Apartment, Office"
+              placeholder="Recipent's full name"
               autocomplete="off"
               required
             />
-          </div> -->
+          </div>
           <div class="state-form">
             <div class="state-title">Country</div>
 
@@ -193,8 +230,8 @@
             </div>
           </div>
           <div class="address-saved-message">
-            <img src="/assets/images/icons/check-green.svg" alt="" /> Delivery adress
-            saved succesfully
+            <img src="/assets/images/icons/check-green.svg" alt="" /> Delivery
+            adress saved succesfully
           </div>
         </div>
 
@@ -228,7 +265,10 @@
                 </div>
               </div>
               <div class="card-payment-icons">
-                <img src="/assets/images/icons/card-icons.svg" alt="Accepted cards" />
+                <img
+                  src="/assets/images/icons/card-icons.svg"
+                  alt="Accepted cards"
+                />
               </div>
             </div>
           </label>

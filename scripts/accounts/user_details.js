@@ -1,8 +1,8 @@
-import { updateCartQunatity } from "../data/cart.js";
-import { deleteUser, getUser, updateUser } from "../data/user.js";
-import { logout } from "./accounts/logout.js";
-import { updatePageHeader } from "./accounts/update_page_headings.js";
-import { loadSearch } from "./search/search.js";
+import { updateCartQunatity } from "../../data/cart.js";
+import { deleteUser, getUser, updateUser } from "../../data/user.js";
+import { logout } from "./logout.js";
+import { updatePageHeader } from "./update_page_headings.js";
+import { loadSearch } from "../search/search.js";
 
 loadSearch();
 updateCartQunatity();
@@ -41,7 +41,7 @@ editButton.addEventListener("click", () => {
     `;
   } else if (editButton.textContent.trim() === "Done") {
     editButton.innerHTML = `<img src="../../assets/images/icons/edit_icon.svg" alt="" />Edit`;
-    window.location.href = 'personal_details.html'
+    window.location.href = 'user_details.html'
     fullName = document.querySelector(".full-name").value;
     email = document.querySelector(".email").value;
     updateUser(matchingUser, fullName, email)
@@ -69,7 +69,7 @@ deleteButton.addEventListener("click", () => {
     goodByeOverlay.style.display = "flex"
     setTimeout(() => {
       goodByeOverlay.style.display = "none"
-    }, 3000)
+    }, 4000)
     sessionStorage.removeItem('loggedInUser')
     deleteUser(matchingUser)
     window.location.href = '../../glam_market.html'

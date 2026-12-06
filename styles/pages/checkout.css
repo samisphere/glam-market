@@ -380,6 +380,49 @@ body {
 .address-form input:focus {
   border-color: #3c3c43;
 }
+.address-type-form {
+    margin-bottom: 20px;
+}
+
+.address-type-title {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.address-type-options {
+    display: flex;
+    gap: 15px;
+}
+
+.address-type-btn {
+    flex: 1;
+    padding: 15px;
+    border: 1px solid #d8b9b9;
+    border-radius: 12px;
+    background: white;
+    color: #555;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: 0.2s ease;
+}
+
+.address-type-btn.active {
+    background: #faeeee;
+    border: 1.5px solid #a14b4b;
+    color: #963f3f;
+}
+
+.address-type-btn:hover {
+    border-color: #a14b4b;
+}
+.home, .apartment, .office{
+  width: 20px;
+}
+
 
 /* Saved Shipping Address */
 .saved-shipping-address {
