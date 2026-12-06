@@ -60,7 +60,7 @@ function loadAddress() {
           </div>
           <div class="country-city-zone">
             <div class="country-city">${address.country}, ${address.city}</div>
-            <div class="zone">${address.zone}</div>
+            <div class="zone">Zone: ${address.zone}</div>
           </div>
         </div>
       </div>

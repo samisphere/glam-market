@@ -48,6 +48,7 @@ createAccountButton.addEventListener("click", () => {
   if (passwordInput.value === "") {
     passwordField.classList.add("empty");
   }
+
   if (confirmPasswordInput.value === "") {
     confirmPasswordField.classList.add("empty");
   }
@@ -61,10 +62,10 @@ createAccountButton.addEventListener("click", () => {
     email: emailInput.value,
     password: passwordInput.value,
     addressc: [],
-    orders: []
-  }
-  addUser(user)
-  window.location.href = '../../glam_market.html'
+    orders: [],
+  };
+  addUser(user);
+  window.location.href = "../../glam_market.html";
 });
 fullNameInput.addEventListener("input", () => {
   fullNameField.classList.remove("empty");
@@ -73,10 +74,39 @@ fullNameInput.addEventListener("input", () => {
 emailInput.addEventListener("input", () => {
   emailField.classList.remove("empty");
 });
+function checkPasswordRequirements() {
+  const passwordRequirements = document.querySelector(".password-requirements");
+  passwordInput.addEventListener("focus", () => {
+    passwordRequirements.style.display = "flex";
+  });
+  passwordInput.addEventListener("blur", () => {
+    passwordRequirements.style.display = "none";
+  });
+  const password = passwordInput.value;
+  const requirements = {
+    length: password.length >= 8,
+    uppercase: /[A-Z]/.test(password),
+    number: /[0-9]/.test(password),
+    special: /[^A-Za-z0-9]/.test(password),
+  };
 
+  Object.entries(requirements).forEach(([id, isValid]) => {
+    const requirement = document.getElementById(id);
+    const icon = requirement.querySelector(".requirement-icon");
+
+    if (isValid) {
+      requirement.classList.add("valid");
+      icon.textContent = "✓";
+    } else {
+      requirement.classList.remove("valid");
+      icon.textContent = "✕";
+    }
+  });
+}
 passwordInput.addEventListener("input", () => {
   passwordField.classList.remove("empty");
   document.querySelector(".error-message").classList.remove("show");
+  checkPasswordRequirements();
 });
 
 confirmPasswordInput.addEventListener("input", () => {

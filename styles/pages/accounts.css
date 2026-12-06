@@ -439,3 +439,46 @@ body {
     width: 100%;
   }
 }
+
+/* password requirements section */
+.password-requirements {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.password-requirements-title {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.requirement {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #777;
+}
+
+.requirement-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 22px;
+    height: 22px;
+    border: 2px solid #dc3545;
+    border-radius: 50%;
+    color: #dc3545;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.requirement.valid .requirement-icon {
+    border-color: #087443;
+    color: #087443;
+}
+
+.requirement.valid {
+    color: #087443;
+}
+
