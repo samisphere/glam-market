@@ -5,6 +5,7 @@ class User {
   fullName;
   email;
   password;
+  passwordChangedAt;
   address;
   orders;
 
@@ -14,6 +15,7 @@ class User {
     this.fullName = userDetails.fullName;
     this.email = userDetails.email;
     this.password = userDetails.password;
+    this.passwordChangedAt = userDetails.passwordChangedAt || null;
     this.address = userDetails.address || [];
     this.orders = userDetails.orders || [];
   }
@@ -57,6 +59,11 @@ class User {
     this.address = this.address.filter((address) => address.id !== addressId);
     saveToStorage();
   }
+  updateUserPassword(newPassword) {
+    this.password = newPassword;
+    this.passwordChangedAt = new Date().toISOString();
+    saveToStorage();
+  }
 }
 let users = [];
 loadUsers();
@@ -67,6 +74,7 @@ function loadUsers() {
       fullName: "Samia Hasan",
       email: "raisa@gmail.com",
       password: "1234Raisa",
+      passwordChangedAt: null,
       address: {
         address: [],
       },

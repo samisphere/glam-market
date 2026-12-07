@@ -69,9 +69,9 @@ deleteButton.addEventListener("click", () => {
     goodByeOverlay.style.display = "flex"
     setTimeout(() => {
       goodByeOverlay.style.display = "none"
-    }, 4000)
+      window.location.href = '../../glam_market.html'
+    }, 3000)
     sessionStorage.removeItem('loggedInUser')
     deleteUser(matchingUser)
-    window.location.href = '../../glam_market.html'
   });
 });

@@ -48,7 +48,10 @@ createAccountButton.addEventListener("click", () => {
   if (passwordInput.value === "") {
     passwordField.classList.add("empty");
   }
-
+  if (!isPasswordValid()) {
+    passwordField.classList.add("empty");
+    return;
+  }
   if (confirmPasswordInput.value === "") {
     confirmPasswordField.classList.add("empty");
   }
@@ -103,9 +106,24 @@ function checkPasswordRequirements() {
     }
   });
 }
+function isPasswordValid() {
+  const password = passwordInput.value;
+
+  return (
+    password.length >= 8 &&
+    /[A-Z]/.test(password) &&
+    /[0-9]/.test(password) &&
+    /[^A-Za-z0-9]/.test(password)
+  );
+}
 passwordInput.addEventListener("input", () => {
   passwordField.classList.remove("empty");
   document.querySelector(".error-message").classList.remove("show");
+  if(passwordInput.value.length > 0) {
+    document.querySelector(".password-requirements").style.display = "flex";
+  } else {
+    document.querySelector(".password-requirements").style.display = "none";
+  }
   checkPasswordRequirements();
 });
 
