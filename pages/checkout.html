@@ -72,172 +72,19 @@
           Shipping Address
         </div>
 
-        <div class="address-subtitle">Enter your delivery details</div>
-
-        <form class="address-form">
-          <div class="address-type-form">
-            <div class="address-type-title">Address Type</div>
-
-            <div class="address-type-options">
-              <button
-                type="button"
-                class="address-type-btn active"
-                data-type="Home"
-              >
-                <img class ="home" src="../assets/images/icons/home_colored.svg" alt="">
-                Home
-              </button>
-
-              <button
-                type="button"
-                class="address-type-btn"
-                data-type="Apartment"
-              >
-                <img class ="apartment"  src="../assets/images/icons/apartment.svg" alt="">
-                Apartment
-              </button>
-
-              <button type="button" class="address-type-btn" data-type="Office">
-                <img class ="office"  src="../assets/images/icons/briefcase.svg" alt="">
-                Office
-              </button>
+        <div class="address-subtitle">Select your delivery address</div>
+        <div class="delivery-address-container">
+          <div class="empty-address-container">
+            No Delivery Address Found! Please add a delivery address to proceed
+            with your order.
+            <div class="address-button add-address-button">
+              <img src="/assets/images/icons/plus-circle.svg" alt="" />
+              Add delivery address
             </div>
           </div>
-          <div class="user-name-form">
-            <div class="user-name-title">Full Name</div>
-
-            <input
-              class="user-name-input"
-              type="text"
-              placeholder="Recipent's full name"
-              autocomplete="off"
-              required
-            />
+          <div class="address-list">
+            
           </div>
-          <div class="state-form">
-            <div class="state-title">Country</div>
-
-            <input
-              class="country-input"
-              type="text"
-              placeholder="Qatar"
-              autocomplete="off"
-              required
-            />
-          </div>
-
-          <div class="city-form">
-            <div class="city-title">City</div>
-
-            <input
-              class="city-input"
-              type="text"
-              placeholder="Doha"
-              autocomplete="off"
-              required
-            />
-          </div>
-
-          <div class="street-form">
-            <div class="street-title">Street</div>
-
-            <input
-              class="street-input"
-              type="text"
-              placeholder="Malik Bin Sinan..."
-              autocomplete="off"
-              required
-            />
-          </div>
-
-          <div class="zone-form">
-            <div class="zone-title">Zone</div>
-
-            <input
-              class="zone-input"
-              type="text"
-              placeholder="90"
-              autocomplete="off"
-              required
-            />
-          </div>
-
-          <div class="building-form">
-            <div class="building-title">Building</div>
-
-            <input
-              class="building-input"
-              type="text"
-              placeholder="1,2,3.."
-              autocomplete="off"
-              required
-            />
-          </div>
-
-          <div class="po-form">
-            <div class="po-title">P.O. Box</div>
-
-            <input
-              class="po-input"
-              type="text"
-              placeholder="008"
-              autocomplete="off"
-            />
-          </div>
-
-          <div class="phone-form">
-            <div class="phone-title">Phone Number</div>
-
-            <input
-              class="phone-input"
-              type="tel"
-              placeholder="XXXXXXXX"
-              autocomplete="off"
-              required
-            />
-          </div>
-
-          <button type="submit" class="address-button save-address">
-            <img src="/assets/images/icons/location.svg" alt="" />
-            Save delivery address
-          </button>
-        </form>
-        <div class="saved-shipping-address">
-          <div class="saved-country-city-container">
-            <div class="saved-icon"></div>
-            <div class="country-city-zone">
-              <div class="country-city"></div>
-              <div class="zone"></div>
-            </div>
-          </div>
-          <div class="address-divider"></div>
-          <div class="address-details">
-            <div class="address-detail">
-              Street
-              <div class="address-detail-value street"></div>
-            </div>
-            <div class="address-detail">
-              Building
-              <div class="address-detail-value building"></div>
-            </div>
-            <div class="address-detail">
-              P.O. Box
-              <div class="address-detail-value po"></div>
-            </div>
-            <div class="address-detail">
-              Mobile Number
-              <div class="address-detail-value phone"></div>
-            </div>
-          </div>
-          <div class="address-saved-message">
-            <img src="/assets/images/icons/check-green.svg" alt="" /> Delivery
-            adress saved succesfully
-          </div>
-        </div>
-
-        <div class="address-button add-address-button">
-          <img src="/assets/images/icons/plus-circle.svg" alt="" />
-          Add delivery address
         </div>
       </div>
 
