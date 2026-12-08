@@ -16,9 +16,9 @@ let totalItemCost = 0;
 let shippingCost = 0;
 let totalCost = 0;
 let totalQuantity = 0;
-
+let orderedAddress = null;
 // ==========================
-//Order details and summary
+//Order details
 // ==========================
 cart.forEach((cartItem) => {
   totalQuantity += cartItem.quantity;
@@ -70,6 +70,26 @@ cart.forEach((cartItem) => {
 });
 
 // ==========================
+// Display order summary
+// ==========================
+
+document.querySelector(".checkout-items-quantity").textContent =
+  `( ${totalQuantity} )`;
+document.querySelector(".product-details-grid").innerHTML = itemsSummary;
+totalCost = totalItemCost + shippingCost;
+document.querySelector(".item-quantity").innerHTML = totalQuantity;
+document.querySelector(".total-items-price").innerHTML =
+  formatCurrency(totalItemCost);
+document.querySelector(".shipping-price").innerHTML =
+  formatCurrency(shippingCost);
+document.querySelector(".total-price").innerHTML =
+  `QAR ${formatCurrency(totalCost)}`;
+
+function getPaymentMethod() {
+  return document.querySelector('input[name="paymentMethod"]:checked').value;
+}
+
+// ==========================
 // Display shipping address
 // ==========================
 
@@ -88,8 +108,7 @@ if (matchingUser.address.length > 0) {
   document.querySelector(".address-list").style.display = "flex";
   const addressList = document.querySelector(".address-list");
   let address = " ";
-  matchingUser.address.forEach((addressItem, index) => {
-    console.log(addressItem);
+  matchingUser.address.forEach((addressItem) => {
     let addressType = "";
     if (addressItem.type === "Home") {
       addressType = `
@@ -107,46 +126,46 @@ if (matchingUser.address.length > 0) {
       `;
     }
     address += `
-    <div class="address-type">
+    <label class="address-type">
       ${addressType}
       <div class="address-details">
         <div class="address-name">${addressItem.type} Address</div>
         <div class="address-line">Zone: ${addressItem.zone}, Street: ${addressItem.street},${addressItem.city}, ${addressItem.country}</div>
       </div>
       <div class="radio-button">
-        <input type="radio" name="deliveryAddress" value=${index} />
+        <input type="radio" name="deliveryAddress" value=${addressItem.id} />
       </div>
-    </div>
+    </label>
     `;
   });
   addressList.innerHTML = address;
-}
 
-document.querySelector(".checkout-items-quantity").textContent =
-  `( ${totalQuantity} )`;
-document.querySelector(".product-details-grid").innerHTML = itemsSummary;
-totalCost = totalItemCost + shippingCost;
-document.querySelector(".item-quantity").innerHTML = totalQuantity;
-document.querySelector(".total-items-price").innerHTML =
-  formatCurrency(totalItemCost);
-document.querySelector(".shipping-price").innerHTML =
-  formatCurrency(shippingCost);
-document.querySelector(".total-price").innerHTML =
-  `QAR ${formatCurrency(totalCost)}`;
-
-function getPaymentMethod() {
-  return document.querySelector('input[name="paymentMethod"]:checked').value;
+  addressList.addEventListener("change", (event) => {
+    document
+      .querySelector(".delivery-address-container")
+      .classList.remove("error");
+    const selectedAddress = document.querySelector(
+      'input[name="deliveryAddress"]:checked',
+    );
+    if (selectedAddress) {
+      const selectedAddressId = Number(selectedAddress.value);
+      orderedAddress = matchingUser.address.find(
+        (addressItem) => addressItem.id === selectedAddressId,
+      );
+    } else {
+      orderedAddress = null;
+    }
+  });
 }
 
 document.querySelector(".place-order-button").addEventListener("click", () => {
-  if (address === null || addressState !== "saved") {
+  if (orderedAddress === null) {
+    console.log(orderedAddress);
     document
-      .querySelector(".shipping-address-container")
+      .querySelector(".delivery-address-container")
       .classList.add("error");
     document.querySelector(".address-subtitle").classList.add("error");
-    document.querySelector(".address-subtitle").textContent =
-      "Please enter your delivery address!";
-    alert("Please enter your delivery address!");
+    alert("Please select your delivery address!");
     return;
   } else {
     const formattedTotalItemCost = formatCurrency(totalItemCost);
@@ -160,7 +179,7 @@ document.querySelector(".place-order-button").addEventListener("click", () => {
       formattedShippingCost,
       formattedTotalCost,
       paymentMethod,
-      address,
+      orderedAddress,
     );
     window.location.replace("order_confirmation.html");
     localStorage.removeItem("cart");

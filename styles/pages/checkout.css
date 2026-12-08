@@ -408,6 +408,16 @@ body {
   cursor: pointer;
 }
 
+.address-type:has(input:checked) {
+  border-color: var(--mild-button-border);
+  background-color: var(--mild-button-color);
+}
+.delivery-address-container.error {
+  border: 1.5px solid #d9534f;
+  box-shadow: 0 0 8px rgba(217, 83, 79, 0.45);
+  border-radius: 10px;
+}
+
 /* ADD ADDRESS BUTTON */
 
 .address-button {
@@ -542,7 +552,7 @@ body {
 
 /* Radio button */
 
-.payment-options  .radio-button {
+.payment-options .radio-button {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -550,7 +560,7 @@ body {
   min-width: 0;
 }
 
-.payment-options  .radio-button input {
+.payment-options .radio-button input {
   accent-color: var(--important-text);
   cursor: pointer;
   flex-shrink: 0;
@@ -711,7 +721,6 @@ body {
   .card-payment-icons img {
     width: 85px;
   }
-
 }
 
 /* ==============================
