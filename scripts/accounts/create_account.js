@@ -60,15 +60,23 @@ createAccountButton.addEventListener("click", () => {
   } else {
     document.querySelector(".error-message").classList.add("show");
   }
-  const user = {
-    fullName: fullNameInput.value,
-    email: emailInput.value,
-    password: passwordInput.value,
-    addressc: [],
-    orders: [],
-  };
-  addUser(user);
-  window.location.href = "../../glam_market.html";
+  if (
+    fullNameInput.value !== "" &&
+    emailInput.value !== "" &&
+    passwordInput.value !== "" &&
+    confirmPasswordInput.value === passwordInput.value &&
+    isPasswordValid() && emailInput.checkValidity()
+  ) {
+    const user = {
+      fullName: fullNameInput.value,
+      email: emailInput.value,
+      password: passwordInput.value,
+      addressc: [],
+      orders: [],
+    };
+    addUser(user);
+    window.location.href = "../../glam_market.html";
+  }
 });
 fullNameInput.addEventListener("input", () => {
   fullNameField.classList.remove("empty");
@@ -119,7 +127,7 @@ function isPasswordValid() {
 passwordInput.addEventListener("input", () => {
   passwordField.classList.remove("empty");
   document.querySelector(".error-message").classList.remove("show");
-  if(passwordInput.value.length > 0) {
+  if (passwordInput.value.length > 0) {
     document.querySelector(".password-requirements").style.display = "flex";
   } else {
     document.querySelector(".password-requirements").style.display = "none";

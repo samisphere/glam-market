@@ -1,5 +1,5 @@
 import { updateCartQunatity } from "../../data/cart.js";
-import { getOrderIndex, orders } from "../../data/order.js";
+import { getOrderIndex, getUserOrders, } from "../../data/order.js";
 import { getProduct } from "../../data/products.js";
 import { getUser } from "../../data/user.js";
 import { loadSearch } from "../search/search.js";
@@ -16,12 +16,17 @@ const loggedInUser = JSON.parse(sessionStorage.getItem("loggedInUser"));
 const matchedUser = getUser(loggedInUser.email, loggedInUser.password)
 
 const welcomeTitle = document.querySelector(".welcome-title");
- welcomeTitle.innerHTML = `${matchedUser.getFullName()}'s Orders`;
-if (orders.length === 0) {
+welcomeTitle.innerHTML = `${matchedUser.getFirstName()}'s Orders`;
+
+const userOrders = getUserOrders(matchedUser.id)
+console.log(matchedUser.id);
+console.log(userOrders);
+
+if (userOrders.length === 0) {
   document.querySelector(".page-details-title").style.display = "none";
   document.querySelector(".empty-orders-container").style.display = "flex";
 }
-if (loggedInUser && orders.length > 0) {
+if (loggedInUser && userOrders.length > 0) {
   document.querySelector(".profile-container").innerHTML = `
     <a href="/pages/accounts/user_page.html" class="profile">
        <img class="profile-img" src="/assets/images/icons/logged_user.svg" alt="" />
@@ -39,7 +44,7 @@ if (loggedInUser && orders.length > 0) {
   document.querySelector(".empty-orders-container").style.display = "none";
 
   let orderContainerHtml = "";
-  orders
+  userOrders
     .slice()
     .reverse()
     .forEach((order) => {

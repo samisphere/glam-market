@@ -21,7 +21,7 @@ const loggedInUser = JSON.parse(sessionStorage.getItem("loggedInUser"));
 const matchingUser = getUser(loggedInUser.email, loggedInUser.password);
 if (matchingUser) {
   document.title = matchingUser.getFullName();
-  welcomeTitle.innerHTML = `${matchingUser.getFullName()}'s Details`;
+  welcomeTitle.innerHTML = `${matchingUser.getFirstName()}'s Details`;
   nameField.innerHTML = matchingUser.getFullName();
   emailField.innerHTML = matchingUser.getEmail();
 }

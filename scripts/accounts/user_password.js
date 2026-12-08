@@ -19,6 +19,8 @@ const confirmPasswordField = document.querySelector(".js-confirm-password");
 
 const loggedInUser = JSON.parse(sessionStorage.getItem("loggedInUser"));
 const matchedUser = getUser(loggedInUser.email, loggedInUser.password);
+const welcomeTitle = document.querySelector(".welcome-title");
+welcomeTitle.innerHTML = `Change Password`;
 
 const doneButton = document.querySelector(".done-button");
 doneButton.addEventListener("click", () => {
@@ -64,14 +66,14 @@ doneButton.addEventListener("click", () => {
     newPasswordInput.value === confirmPasswordInput.value &&
     isPasswordValid()
   ) {
-    // matchedUser.updateUserPassword(newPasswordInput.value);
-    // sessionStorage.setItem(
-    //   "loggedInUser",
-    //   JSON.stringify({
-    //     email: matchedUser.email,
-    //     password: matchedUser.password,
-    //   })
-    // );
+    matchedUser.updateUserPassword(newPasswordInput.value);
+    sessionStorage.setItem(
+      "loggedInUser",
+      JSON.stringify({
+        email: matchedUser.email,
+        password: matchedUser.password,
+      })
+    );
     document.querySelector(".success-message").style.display = "flex";
     setTimeout(() => {
       document.querySelector(".success-message").style.display = "none";

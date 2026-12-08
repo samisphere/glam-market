@@ -11,7 +11,7 @@ updatePageHeader();
 const loggedInUser = JSON.parse(sessionStorage.getItem("loggedInUser"));
 const matchingUser = getUser(loggedInUser.email, loggedInUser.password);
 const welcomeTitle = document.querySelector(".welcome-title");
-welcomeTitle.innerHTML = `${matchingUser.getFullName()}'s Addresses`;
+welcomeTitle.innerHTML = `${matchingUser.getFirstName()}'s Addresses`;
  
 const matchingUserAddress = matchingUser.address;
 if (matchingUserAddress.length === 0) {

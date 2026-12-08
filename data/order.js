@@ -5,7 +5,6 @@ let items = [];
 export function resetItems() {
   items = [];
 }
-
 export function addToOrders(
   userId,
   totalItems,
@@ -59,4 +58,9 @@ export function getOrderIndex(orderId) {
     }
     })
   return orderIndex
+}
+
+export function getUserOrders(userId) {
+  const userOrders = orders.filter((order) => order.userId === userId);
+  return userOrders;
 }
