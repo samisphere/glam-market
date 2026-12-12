@@ -69,6 +69,10 @@
           <img src="../../assets/images/icons/error-icon.svg" alt="" />
           Invalid email address
         </div>
+        <div class="email-error-message email-exists-message">
+          <img src="../../assets/images/icons/error-icon.svg" alt="" />
+          Email already exists
+        </div>
         <div class="password-input">
           <div class="form-field js-password">
             <label class="field-label" for="password">Password*</label>
@@ -76,6 +80,7 @@
               class="password"
               type="password"
               placeholder="password"
+              autocomplete="new-password"
               required
             />
             <button class="eye">
@@ -117,6 +122,7 @@
               class="confirm-password"
               type="password"
               placeholder="re-enter password"
+              autocomplete="new-password"
               required
             />
             <button class="eye confirm-eye">

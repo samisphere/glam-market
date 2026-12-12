@@ -89,6 +89,9 @@ function loadUsers() {
 function saveToStorage() {
   localStorage.setItem("users", JSON.stringify(users));
 }
+export function getUsers() {
+  return users;
+}
 export function getUser(email, password) {
   const matchingUser = users.find((user) => {
     return email === user.email && password === user.password;

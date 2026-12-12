@@ -49,7 +49,6 @@ function saveToStorage() {
   localStorage.setItem("orders", JSON.stringify(orders));
 }
 
-
 export function getOrderIndex(orderId) {
   let orderIndex
     orders.forEach((order, index) => {

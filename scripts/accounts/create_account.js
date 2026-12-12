@@ -1,4 +1,4 @@
-import { addUser } from "../../data/user.js";
+import { addUser, getUsers } from "../../data/user.js";
 
 const fullNameInput = document.querySelector(".full-name");
 const emailInput = document.querySelector(".email");
@@ -31,6 +31,7 @@ confirmEyeButton.addEventListener("click", () => {
     confirmPasswordInput.type = "password";
   }
 });
+const users = getUsers()
 
 createAccountButton.addEventListener("click", () => {
   if (fullNameInput.value.trim() === "") {
@@ -60,12 +61,22 @@ createAccountButton.addEventListener("click", () => {
   } else {
     document.querySelector(".error-message").classList.add("show");
   }
+
+    if (isEmailExists(emailInput.value)) {
+      document.querySelector(".email-exists-message").classList.add("show");
+      setTimeout(() => {
+        document.querySelector(".email-exists-message").classList.remove("show");
+      }, 2000);
+      emailField.classList.add("empty");
+    }
+
+
   if (
     fullNameInput.value !== "" &&
     emailInput.value !== "" &&
     passwordInput.value !== "" &&
     confirmPasswordInput.value === passwordInput.value &&
-    isPasswordValid() && emailInput.checkValidity()
+    isPasswordValid() && emailInput.checkValidity() && !isEmailExists(emailInput.value)
   ) {
     const user = {
       fullName: fullNameInput.value,
@@ -85,6 +96,9 @@ fullNameInput.addEventListener("input", () => {
 emailInput.addEventListener("input", () => {
   emailField.classList.remove("empty");
 });
+function isEmailExists(email) {
+  return users.some((user) => user.email === email);
+}
 function checkPasswordRequirements() {
   const passwordRequirements = document.querySelector(".password-requirements");
   passwordInput.addEventListener("focus", () => {
