@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="../styles/components/headers/main_header.css"
+    />
+    <link rel="stylesheet" href="../styles/pages/product_id_details.css" />
+    <title>Product Details</title>
+  </head>
+  <body>
+    <header>
+      <div class="header-up">
+        <div class="header-left">
+          <a href="../glam_market.html">
+            <img src="/assets/images/icons/glam-logo.svg" alt=""
+          /></a>
+        </div>
+        <form class="header-middle">
+          <input
+            class="search-input"
+            type="text"
+            placeholder="search items ..."
+          />
+          <button type="submit" class="search-button">
+            <img src="/assets/images/icons/search.svg" alt="" />
+          </button>
+        </form>
+        <div class="search-results"></div>
+        <div class="header-right">
+          <a href="../pages/return_orders.html" class="returns-order">
+            <span class="return">Returns</span>
+            <span class="order">& Order</span></a
+          >
+
+          <div class="cart-profile">
+            <a href="../pages/cart_items.html" class="cart">
+              <img src="/assets/images/icons/main-cart.svg" alt="" />
+              <span class="cart-ammount"></span>
+            </a>
+            <div class="cart-profile-seperator"></div>
+            <div class="profile-container">
+              <a href="/pages/accounts/login.html" class="profile">
+                <img src="/assets/images/icons/user.svg" alt="" />
+              </a>
+            </div>
+          </div>
+          <div class="bowtie-icon">
+            <img src="/assets/images/illustrations/bow-tie.svg" alt="" />
+          </div>
+        </div>
+      </div>
+      <div class="header-nav">
+        <a href="../glam_market.html">Home</a>
+        <a href="../pages/shop.html">Shop</a>
+        <a href="../pages/about.html">About Me</a>
+
+        <div class="cat-decoration">
+          <img
+            class="cat-nav-body"
+            src="/assets/images/illustrations/cat-nav-body.svg"
+            alt=""
+          />
+        </div>
+      </div>
+    </header>
+    <main>
+      <div class="product-details">
+        <div class="product-image-container">
+          <img src="../assets/images/products/eye/eye1.PNG" alt="" />
+        </div>
+        <div class="product-informations">
+          <div class="product-ratings">
+            <img src="../assets/images/ratings/rating-05.svg" alt="" />
+            <div class="rating-count">4.5 (120 reviews)</div>
+          </div>
+          <div class="product-price">QAR 45.00</div>
+          <div class="product-volume-country-expiry">
+            <div class="product-volume">
+              <img src="../assets/images/icons/volume.svg" alt="" /> 30ml
+            </div>
+            <div class="product-expiry">
+              <img src="../assets/images/icons/lifeline-6.svg" alt="" />
+              6 months
+            </div>
+            <div class="product-country">
+              <img src="../assets/images/icons/country.svg" alt="" /> Qatar
+            </div>
+          </div>
+          <div class="product-actions">
+            <div class="product-quantity">
+                <button class="quantity-minus">−</button>
+                <span class="quantity-value">1</span>
+                <button class="quantity-plus">+</button>
+            </div>
+            <div class="product-add-button">
+              <button class="add-to-cart-button">
+                Add to Cart <img src="../assets/images/icons/cart.svg" alt="" />
+              </button>
+            </div>
+          </div>
+          <div class="product-description-ingredients description">
+            <div class="title description-title">Description</div>
+            <div class="content description-content">
+              This is a brief description of the product.
+            </div>
+          </div>
+          <div class="product-description-ingredients ingredients">
+            <div class="title ingredients-title">Ingredients</div>
+            <div class="content ingredients-content">
+              This is a list of the ingredients in the product.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="suggested-products">
+        <div class="suggested-products-title">
+          <img src="../assets/images/icons/sparkle.svg" alt="" /> You may also
+          like <img src="../assets/images/icons/sparkle.svg" alt="" />
+        </div>
+        <div class="suggested-products-list">
+          <div class="suggested-product">
+            <img src="../assets/images/products/eye/eye2.PNG" alt="" />
+            <div class="suggested-product-name">Product Name 1</div>
+            <div class="suggested-product-price">QAR 40.00</div>
+          </div>
+          <div class="suggested-product">
+            <img src="../assets/images/products/eye/eye3.PNG" alt="" />
+            <div class="suggested-product-name">Product Name 2</div>
+            <div class="suggested-product-price">QAR 50.00</div>
+          </div>
+          <div class="suggested-product">
+            <img src="../assets/images/products/eye/eye4.PNG" alt="" />
+            <div class="suggested-product-name">Product Name 3</div>
+            <div class="suggested-product-price">QAR 60.00</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
