@@ -76,24 +76,25 @@
             <img src="../assets/images/ratings/rating-05.svg" alt="" />
             <div class="rating-count">4.5 (120 reviews)</div>
           </div>
-          <div class="product-price">QAR 45.00</div>
+          <div class="main-product-name">Eye Makeup</div>
+          <div class="main-product-price">QAR 45.00</div>
           <div class="product-volume-country-expiry">
             <div class="product-volume">
-              <img src="../assets/images/icons/volume.svg" alt="" /> 30ml
+              <img src="../assets/images/icons/volume.svg" alt="" class="volume" /> 30ml
             </div>
             <div class="product-expiry">
-              <img src="../assets/images/icons/lifeline-6.svg" alt="" />
+              <img src="../assets/images/icons/lifeline-6.svg" alt="" class="lifeline"/>
               6 months
             </div>
             <div class="product-country">
-              <img src="../assets/images/icons/country.svg" alt="" /> Qatar
+              <img src="../assets/images/icons/country.svg" alt="" class="flag" /> Qatar
             </div>
           </div>
           <div class="product-actions">
             <div class="product-quantity">
-                <button class="quantity-minus">−</button>
-                <span class="quantity-value">1</span>
-                <button class="quantity-plus">+</button>
+              <button class="quantity-minus">−</button>
+              <span class="quantity-value">1</span>
+              <button class="quantity-plus">+</button>
             </div>
             <div class="product-add-button">
               <button class="add-to-cart-button">
@@ -120,21 +121,21 @@
           <img src="../assets/images/icons/sparkle.svg" alt="" /> You may also
           like <img src="../assets/images/icons/sparkle.svg" alt="" />
         </div>
-        <div class="suggested-products-list">
-          <div class="suggested-product">
-            <img src="../assets/images/products/eye/eye2.PNG" alt="" />
-            <div class="suggested-product-name">Product Name 1</div>
-            <div class="suggested-product-price">QAR 40.00</div>
-          </div>
-          <div class="suggested-product">
-            <img src="../assets/images/products/eye/eye3.PNG" alt="" />
-            <div class="suggested-product-name">Product Name 2</div>
-            <div class="suggested-product-price">QAR 50.00</div>
-          </div>
-          <div class="suggested-product">
-            <img src="../assets/images/products/eye/eye4.PNG" alt="" />
-            <div class="suggested-product-name">Product Name 3</div>
-            <div class="suggested-product-price">QAR 60.00</div>
+        <div class="products-grid">
+          <div class="product-container">
+            <div class="product-image-container">
+              <img src="/assets/images/products/eye/eye1.PNG" alt="" />
+            </div>
+            <div class="product-name">Eye</div>
+            <div class="product-rating">
+              <img src="../assets/images/ratings/rating-35.svg" alt="" />
+              <div class="product-rating-count">445</div>
+            </div>
+            <div class="product-price">QAR 45</div>
+            <div class="product-spacer"></div>
+            <button class="add-to-cart" data-product-id="${product.id}">
+              Add to Cart <img src="../assets/images/icons/cart.svg" alt="" />
+            </button>
           </div>
         </div>
       </div>

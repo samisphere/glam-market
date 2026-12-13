@@ -1,72 +1,37 @@
 
-/* ==============================
-   FONT FAMILY
-============================== */
-
-@font-face {
-  font-family: "Quicksand";
-  src: url("../../../assets/fonts/Quicksand-Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: "Quicksand";
-  src: url("../../../assets/fonts/Quicksand-Medium.ttf") format("truetype");
-  font-weight: 500;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: "Quicksand";
-  src: url("../../../assets/fonts/Quicksand-SemiBold.ttf") format("truetype");
-  font-weight: 600;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: "Quicksand";
-  src: url("../../../assets/fonts/Quicksand-Bold.ttf") format("truetype");
-  font-weight: 700;
-  font-style: normal;
-}
-
-
-/* ==============================
-   GLOBAL COLOR VARIABLES
-============================== */
+/* =========================================
+   1. GLOBAL DESIGN VARIABLES
+========================================= */
 
 :root {
-  /* Text */
   --default-text-color: #1d1b20;
-  --important-text: #964040;
-  --gray-text: #555555;
-  --placeholder: #b3b3b3;
-
-  /* Backgrounds */
   --header-background: #fdf5f3;
-  --default-background : #FBF6F3;
-  --input-box-background: #fffafa;
-  --mild-button-color: #fbf0f0;
-  --button-color: #f9ccc4;
-  --hover: #f7e1df;
-  --error-background: #811112;
-
-  /* Borders */
   --border-bottom: #e8c5c2;
-  --input-box-border: #dfc4c1;
-  --input-box-border-focus: #bd7774;
-  --mild-button-border: #c96b6b;
 
-  /* Icons */
   --icon-color: var(--default-text-color);
   --important-icon-color: #c16b6b;
+
+  --button-color: #f9ccc4;
+  --mild-button-color: #fbf0f0;
+  --mild-button-border: #c96b6b;
+
+  --important-text: #964040;
+
+  --input-box-border: #dfc4c1;
+  --input-box-border-focus: #bd7774;
+  --input-box-background: #fffafa;
+
+  --placeholder: #b3b3b3;
+  --gray-text: #555555;
+
+  --hover: #f7e1df;
+  --error-background: #811112;
 }
 
 
-/* ==============================
-   GLOBAL STYLES
-============================== */
+/* =========================================
+   2. GLOBAL STYLES
+========================================= */
 
 * {
   margin: 0;
@@ -77,59 +42,61 @@
 body {
   font-family: "Quicksand", sans-serif;
   color: var(--default-text-color);
-  background-color: var(--default-background)
+  background-color: #ffffff;
 }
 
-button,
-input,
-select,
-textarea {
+button {
   font-family: inherit;
 }
 
-/* ==============================
-   PRODUCT DETAILS
-============================== */
+
+/* =========================================
+   3. MAIN PRODUCT DETAILS
+========================================= */
 
 main {
   width: 100%;
   padding: 25px 6%;
-  background-color: var(--default-background)
+  background-color: #ffffff;
 }
 
 .product-details {
   display: grid;
   grid-template-columns: 40% 1fr;
   gap: 32px;
-  max-width: 1250px;
   margin: 0 auto 55px;
   align-items: start;
 }
 
 
-/* Product image */
+/* Main product image */
 
-.product-image-container {
+.product-details > .product-image-container {
   width: 100%;
   height: 450px;
-  border: 1px solid var(--input-box-border);
-  border-radius: 12px;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+
   padding: 15px;
-  background-color: white;
+
+  border: 1px solid var(--input-box-border);
+  border-radius: 12px;
+
+  overflow: hidden;
 }
 
-.product-image-container img {
+.product-details > .product-image-container img {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
 
-/* Product information */
+/* =========================================
+   4. PRODUCT INFORMATION
+========================================= */
 
 .product-informations {
   display: flex;
@@ -159,16 +126,28 @@ main {
 }
 
 
-/* Price */
+/* Product price */
 
-.product-price {
-  font-size: 28px;
+.product-informations > .main-product-price {
+  font-size: 20px;
   font-weight: 700;
   color: var(--default-text-color);
 }
 
 
-/* Volume, expiry and country */
+/* Main product name */
+
+.main-product-name {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--default-text-color);
+  text-transform: uppercase;
+}
+
+
+/* =========================================
+   5. PRODUCT SPECIFICATIONS
+========================================= */
 
 .product-volume-country-expiry {
   display: flex;
@@ -183,20 +162,24 @@ main {
   display: flex;
   align-items: center;
   gap: 8px;
+
   font-size: 13px;
   font-weight: 500;
   color: var(--gray-text);
+
   text-transform: uppercase;
 }
 
 .product-volume-country-expiry img {
-  width: 17px;
-  height: 17px;
+  width: 30px;
+  height: 30px;
   object-fit: contain;
 }
 
 
-/* Product actions */
+/* =========================================
+   6. PRODUCT ACTIONS
+========================================= */
 
 .product-actions {
   display: flex;
@@ -207,9 +190,6 @@ main {
 
 
 /* Quantity selector */
-
-
-/* Quantity container */
 
 .product-quantity {
   flex: 0 0 132px;
@@ -223,10 +203,9 @@ main {
 
   border: 1px solid var(--input-box-border);
   border-radius: 12px;
+
   background-color: #ffffff;
 }
-
-/* Minus and plus buttons */
 
 .quantity-minus,
 .quantity-plus {
@@ -238,25 +217,20 @@ main {
   font-weight: 400;
   line-height: 1;
 
+  padding: 0;
   cursor: pointer;
 
   display: flex;
   align-items: center;
   justify-content: center;
-
-  padding: 0;
 }
-
-/* Quantity number */
 
 .quantity-value {
-  color: var(--default-text-color);
   font-size: 22px;
   font-weight: 700;
+  color: var(--default-text-color);
   text-align: center;
 }
-
-/* Hover effect */
 
 .quantity-minus:hover,
 .quantity-plus:hover {
@@ -264,7 +238,7 @@ main {
 }
 
 
-/* Add to cart button */
+/* Add to cart */
 
 .product-add-button {
   flex: 1;
@@ -273,19 +247,22 @@ main {
 .add-to-cart-button {
   width: 100%;
   height: 50px;
-  border: none;
-  border-radius: 12px;
-  background-color: var(--button-color);
-  color: var(--default-text-color);
-  font-size: 16px;
-  font-weight: 700;
-  cursor: pointer;
 
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   gap: 12px;
 
+  border: none;
+  border-radius: 12px;
+
+  background-color: var(--button-color);
+  color: var(--default-text-color);
+
+  font-size: 16px;
+  font-weight: 700;
+
+  cursor: pointer;
   transition: background-color 0.2s ease;
 }
 
@@ -300,7 +277,9 @@ main {
 }
 
 
-/* Description and ingredients */
+/* =========================================
+   7. DESCRIPTION AND INGREDIENTS
+========================================= */
 
 .product-description-ingredients {
   border-top: 1px solid var(--border-bottom);
@@ -321,44 +300,46 @@ main {
   color: var(--gray-text);
 }
 
-/* ==============================
-   SUGGESTED PRODUCTS
-============================== */
+
+/* =========================================
+   8. SUGGESTED PRODUCTS
+========================================= */
 
 .suggested-products {
   width: 100%;
-  max-width: 1250px;
-  margin: 0 auto;
-  padding: 10px 0 40px;
+  margin: 50px auto;
+  padding: 20px 0 40px;
 }
 
 
-/* Section title */
+/* Suggested products title */
 
 .suggested-products-title {
   display: flex;
-  justify-content: center;
   align-items: center;
-  gap: 14px;
+  justify-content: center;
+  gap: 12px;
+
+  margin-bottom: 35px;
 
   color: var(--important-text);
   font-size: 22px;
   font-weight: 700;
-
-  margin-bottom: 35px;
   text-align: center;
 }
 
 .suggested-products-title img {
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
   object-fit: contain;
 }
 
 
-/* Products grid */
+/* =========================================
+   9. SUGGESTED PRODUCTS GRID
+========================================= */
 
-.suggested-products-list {
+.products-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
@@ -367,102 +348,120 @@ main {
 
 /* Individual product card */
 
-.suggested-product {
+.product-container {
   display: flex;
   flex-direction: column;
 
   min-width: 0;
-  min-height: 355px;
+  min-height: 350px;
 
   padding: 15px;
+
   background-color: #ffffff;
-
   border: 1px solid var(--input-box-border);
-  border-radius: 10px;
+  border-radius: 12px;
 
-  transition: box-shadow 0.2s ease,
-              transform 0.2s ease;
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease;
 }
 
-.suggested-product:hover {
-  box-shadow: 0 4px 15px rgba(29, 27, 32, 0.08);
+.product-container:hover {
   transform: translateY(-3px);
+  box-shadow: 0 4px 15px rgba(29, 27, 32, 0.08);
 }
 
 
-/* Product image */
+/* Suggested product image */
 
-.suggested-product > img {
+/* specific selector prevents conflict
+   with the main product image */
+
+.product-container .product-image-container {
   width: 100%;
-  height: 145px;
-  object-fit: contain;
+  height: 155px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 5px;
   margin-bottom: 12px;
+
+  border: none;
+  border-radius: 0;
+}
+
+.product-container .product-image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 
-/* Product name */
+/* Suggested product name */
 
-.suggested-product-name {
+.product-container .product-name {
   font-size: 17px;
   font-weight: 700;
   color: var(--default-text-color);
+
   margin-bottom: 10px;
 }
 
 
-/* Product ratings */
+/* Suggested product rating */
 
-.suggested-product-ratings {
+.product-rating {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 5px;
+
+  margin-bottom: 8px;
 }
 
-.suggested-product-ratings img {
+.product-rating img {
   width: 105px;
   height: auto;
   object-fit: contain;
 }
 
-.suggested-product-ratings span {
-  color: var(--important-text);
+.product-rating-count {
   font-size: 14px;
   font-weight: 700;
+  color: var(--important-text);
 }
 
 
-/* Product price */
+/* Suggested product price */
 
-.suggested-product-price {
+.product-container .product-price {
   font-size: 16px;
   font-weight: 700;
   color: var(--default-text-color);
+
   margin: 8px 0;
 }
 
 
-/* Quantity */
+/* Spacer */
 
-.suggested-product-quantity {
-  margin-bottom: 12px;
-}
-
-.suggested-product-quantity .quantity-select {
-  width: 55px;
-  height: 27px;
-  padding: 2px 5px;
-  border-radius: 5px;
-  font-size: 13px;
+.product-spacer {
+  flex-grow: 1;
 }
 
 
-/* Add to cart */
+/* Suggested product Add to Cart */
 
-.suggested-add-to-cart {
+.product-container .add-to-cart {
   width: 85%;
-  min-height: 38px;
-  margin: auto auto 0;
+  min-height: 40px;
+
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
 
   border: none;
   border-radius: 10px;
@@ -470,31 +469,27 @@ main {
   background-color: var(--button-color);
   color: var(--default-text-color);
 
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
+
   cursor: pointer;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-
   transition: background-color 0.2s ease;
 }
 
-.suggested-add-to-cart:hover {
+.product-container .add-to-cart:hover {
   background-color: var(--hover);
 }
 
-.suggested-add-to-cart img {
-  width: 20px;
-  height: 20px;
+.product-container .add-to-cart img {
+  width: 21px;
+  height: 21px;
   object-fit: contain;
 }
 
-/* ==============================
-   TABLETS
-============================== */
+
+/* =========================================
+   10. TABLET RESPONSIVENESS
+========================================= */
 
 @media (max-width: 900px) {
 
@@ -503,7 +498,7 @@ main {
     gap: 22px;
   }
 
-  .product-image-container {
+  .product-details > .product-image-container {
     height: 380px;
   }
 
@@ -511,15 +506,17 @@ main {
     gap: 18px;
   }
 
-  .suggested-products-list {
+  .products-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
   }
+
 }
 
 
-/* ==============================
-   MOBILE
-============================== */
+/* =========================================
+   11. MOBILE RESPONSIVENESS
+========================================= */
 
 @media (max-width: 600px) {
 
@@ -532,7 +529,7 @@ main {
     gap: 24px;
   }
 
-  .product-image-container {
+  .product-details > .product-image-container {
     height: 320px;
   }
 
@@ -540,8 +537,12 @@ main {
     gap: 16px;
   }
 
-  .product-price {
+  .main-product-name {
     font-size: 24px;
+  }
+
+  .product-informations > .main-product-price {
+    font-size: 16px;
   }
 
   .product-actions {
@@ -549,63 +550,72 @@ main {
   }
 
   .product-quantity {
-    flex-basis: 100px;
-  }
-
-  .quantity-select,
-  .add-to-cart-button {
-    height: 45px;
+    flex-basis: 110px;
   }
 
   .product-volume-country-expiry {
     gap: 15px;
   }
 
+  .suggested-products {
+    padding: 15px 0;
+    margin: 30px auto;
+  }
+
   .suggested-products-title {
-    font-size: 18px;
-    margin-bottom: 22px;
+    font-size: 19px;
+    margin-bottom: 25px;
   }
 
-  .suggested-products-list {
+  .products-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    gap: 12px;
   }
 
-  .suggested-product {
+  .product-container {
+    min-height: 320px;
     padding: 10px;
-    min-height: 330px;
   }
 
-  .suggested-product > img {
-    height: 115px;
+  .product-container .product-image-container {
+    height: 120px;
   }
 
-  .suggested-product-name {
+  .product-container .product-name {
     font-size: 14px;
   }
 
-  .suggested-product-ratings img {
-    width: 75px;
-  }
-
-  .suggested-product-ratings {
+  .product-rating {
     gap: 6px;
   }
 
-  .suggested-add-to-cart {
+  .product-rating img {
+    width: 75px;
+  }
+
+  .product-rating-count {
+    font-size: 12px;
+  }
+
+  .product-container .product-price {
+    font-size: 14px;
+  }
+
+  .product-container .add-to-cart {
     width: 100%;
     font-size: 12px;
   }
+
 }
 
 
-/* ==============================
-   VERY SMALL SCREENS
-============================== */
+/* =========================================
+   12. VERY SMALL SCREENS
+========================================= */
 
 @media (max-width: 360px) {
 
-  .suggested-products-list {
+  .products-grid {
     grid-template-columns: 1fr;
   }
 
