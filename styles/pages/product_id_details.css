@@ -453,11 +453,9 @@ main {
 /* Suggested product Add to Cart */
 
 .product-container .add-to-cart {
-  width: 85%;
+  width: 100%;
   min-height: 40px;
-
-  margin: 0 auto;
-
+  margin-top: 15px;
   display: flex;
   align-items: center;
   justify-content: center;

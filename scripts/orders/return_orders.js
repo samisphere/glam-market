@@ -5,7 +5,6 @@ import { getUser } from "../../data/user.js";
 import { loadSearch } from "../search/search.js";
 
 const loggedInUser = JSON.parse(sessionStorage.getItem("loggedInUser"));
-const matchingUser = getUser(loggedInUser.email, loggedInUser.password);
 if (!loggedInUser) {
   const emptyOrderHtml = `
    <img src="/assets/images/illustrations/not_logged_in_cat.svg" alt="" />
@@ -21,15 +20,18 @@ if (!loggedInUser) {
   document.querySelector(".page-tittle").style.display = "none";
   document.querySelector(".empty-orders-container").innerHTML = emptyOrderHtml;
   document.querySelector(".empty-orders-container").style.display = "flex";
-}
-const userOrders = getUserOrders(matchingUser.id)
-if (userOrders.length === 0) {
-  document.querySelector(".page-tittle").style.display = "none";
-  document.querySelector(".empty-orders-container").style.display = "flex";
-}
-if (loggedInUser && userOrders.length > 0) {
-  const [firstName, lastName] = loggedInUser.fullName.split(" ");
-  document.querySelector(".profile-container").innerHTML = `
+} else {
+  const matchingUser = getUser(loggedInUser.email, loggedInUser.password);
+  const userOrders = getUserOrders(matchingUser.id);
+  updatePageHeader(matchingUser)
+
+  if (userOrders.length === 0) {
+    document.querySelector(".page-tittle").style.display = "none";
+    document.querySelector(".empty-orders-container").style.display = "flex";
+  }
+  if (loggedInUser && userOrders.length > 0) {
+    const [firstName, lastName] = loggedInUser.fullName.split(" ");
+    document.querySelector(".profile-container").innerHTML = `
     <a href="/pages/accounts/user_page.html" class="profile">
        <img class="profile-img" src="/assets/images/icons/logged_user.svg" alt="" />
     
@@ -42,18 +44,18 @@ if (loggedInUser && userOrders.length > 0) {
     </a>
     `;
 
-  document.querySelector(".page-tittle").style.display = "block";
-  document.querySelector(".empty-orders-container").style.display = "none";
+    document.querySelector(".page-tittle").style.display = "block";
+    document.querySelector(".empty-orders-container").style.display = "none";
 
-  let orderContainerHtml = "";
-  userOrders
-    .slice()
-    .reverse()
-    .forEach((order) => {
-      let allProducts = "";
-      order.items.forEach((item, index) => {
-        const matchingProduct = getProduct(item.productId);
-        allProducts += `
+    let orderContainerHtml = "";
+    userOrders
+      .slice()
+      .reverse()
+      .forEach((order) => {
+        let allProducts = "";
+        order.items.forEach((item, index) => {
+          const matchingProduct = getProduct(item.productId);
+          allProducts += `
       <div class="order-product-details">
         <div class="product-container">
           <div class="product-image-container">
@@ -79,9 +81,9 @@ if (loggedInUser && userOrders.length > 0) {
       </div>
        ${index !== order.items.length - 1 ? '<div class="divider"></div>' : ""}
     `;
-      });
+        });
 
-      orderContainerHtml += `
+        orderContainerHtml += `
     <div class="order-container">
       <div class="order-header">
         <div class="order-left-section">
@@ -107,9 +109,25 @@ if (loggedInUser && userOrders.length > 0) {
       ${allProducts}
     </div>
   `;
-    });
+      });
 
-  document.querySelector(".orders-grid").innerHTML = orderContainerHtml;
+    document.querySelector(".orders-grid").innerHTML = orderContainerHtml;
+  }
+  
+}
+function updatePageHeader(matchingUser) {
+  document.querySelector('.profile-container').innerHTML = `
+    <a href="/pages/accounts/user_page.html" class="profile">
+       <img class="profile-img" src="/assets/images/icons/logged_user.svg" alt="" />
+   
+    <span class="profile-name">${matchingUser.getFirstName()}</span>
+     <img
+      class="dropdown-icon"
+      src="/assets/images/icons/drop-down.svg"
+      alt=""
+    />
+     </a>
+    `;
 }
 updateCartQunatity();
 loadSearch();

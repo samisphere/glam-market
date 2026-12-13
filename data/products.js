@@ -11,6 +11,7 @@ class Product {
   country;
   description;
   ingredients;
+  type;
 
   constructor(productDetails) {
     this.id = productDetails.id;
@@ -23,10 +24,11 @@ class Product {
     this.country = productDetails.country;
     this.description = productDetails.description;
     this.ingredients = productDetails.ingredients;
+    this.type = productDetails.type
   }
 
   getStarURL() {
-    return `images/ratings/rating-${this.rating.stars * 10}.svg`;
+    return `../assets/images/ratings/rating-${this.rating.stars * 10}.svg`;
   }
   getPrice() {
     return `QAR ${formatCurrency(this.priceCents)}`;
@@ -115,6 +117,7 @@ export const products = [
     ingredients:
       "ISODODECANE, CALCIUM SODIUM BOROSILICATE, DIMETHICONE, OCTYLDODECANOL, HYDROGENATED STYRENE/ISOPRENE COPOLYMER, MICA, S TEARALKONIUM HECTORITE, DIMETHICONE/VINYL DIMETHICONE CROSSPOLYMER, ALCOHOL, SILICA, HELIANTHUS ANNUUS SEED OIL (HELIANTHUS ANNUUS ( SUNFLOWER) SEED OIL), AROMA (FLAVOR), TIN OXIDE, CAPRYLIC/CAPRIC TRIGLYCERIDE, AQUA (WATER/EAU), PISTACIA LENTISCUS GUM (PISTACIA LE NTISCUS (MASTIC) GUM), GLYCYRRHIZA GLABRA ROOT EXTRACT (GLYCYRRHIZA GLABRA (LICORICE) ROOT EXTRACT), LINALYL ACETATE, PENTAERYTHRITY L TETRA-DI-t-BUTYL HYDROXYHYDROCINNAMATE, TERPINEOL, DICALCIUM PHOSPHATE, CI 77891 (TITANIUM DIOXIDE), CI 77491 – CI 77492 (IRON OXI DES), CI 15850 (RED 7 LAKE), CI 45410 (RED 28 LAKE), CI 42090 (BLUE 1 LAKE), CI 19140 (YELLOW 5 LAKE).",
   },
+
   {
     id: "RK0004",
     image: "images/products/nail/nail1.PNG",
