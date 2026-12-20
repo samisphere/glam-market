@@ -1,0 +1,164 @@
+.limit-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.35);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.limit-popup {
+  width: 600px;
+  max-width: 90%;
+  box-sizing: border-box;
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: white;
+  border-radius: 28px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow:
+    0 0 20px rgba(247, 201, 195, 0.5),
+    0 0 45px rgba(247, 201, 195, 0.35),
+    0 0 70px rgba(247, 201, 195, 0.2);
+}
+
+.limit-illustration {
+  width: 130px;
+  object-fit: contain;
+}
+
+.limit-popup-title {
+  font-size: 23px;
+  font-weight: 700;
+  margin: 25px 0;
+}
+
+.limit-popup-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #666;
+  font-size: 15px;
+}
+
+.limit-popup-message img {
+  width: 45px;
+}
+
+.limit-popup-buttons {
+  margin-top: 25px;
+}
+
+.okay-button {
+  width: 290px;
+  padding: 15px;
+  border: none;
+  border-radius: 20px;
+  background-color: var(--button-color);
+  font-size: 20px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+
+/* Tablet */
+@media (max-width: 768px) {
+  .limit-popup {
+    width: 85%;
+    padding: 25px 20px;
+    border-radius: 24px;
+  }
+
+  .limit-illustration {
+    width: 115px;
+  }
+
+  .limit-popup-title {
+    font-size: 21px;
+    margin: 20px 0;
+  }
+
+  .limit-popup-message {
+    font-size: 14px;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .limit-popup-message img {
+    width: 38px;
+  }
+
+  .okay-button {
+    width: 240px;
+    font-size: 18px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .limit-popup {
+    width: calc(100% - 36px);
+    max-width: none;
+    padding: 25px 16px;
+    border-radius: 20px;
+  }
+
+  .limit-illustration {
+    width: 100px;
+  }
+
+  .limit-popup-title {
+    font-size: 18px;
+    margin: 18px 0;
+    line-height: 1.4;
+  }
+
+  .limit-popup-message {
+    font-size: 13px;
+    line-height: 1.6;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .limit-popup-message img {
+    width: 32px;
+  }
+
+  .limit-popup-buttons {
+    margin-top: 20px;
+    width: 100%;
+  }
+
+  .okay-button {
+    width: 100%;
+    max-width: 240px;
+    padding: 12px;
+    font-size: 17px;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 360px) {
+  .limit-popup {
+    padding: 20px 12px;
+  }
+
+  .limit-popup-title {
+    font-size: 16px;
+  }
+
+  .limit-popup-message {
+    font-size: 12px;
+  }
+
+  .limit-illustration {
+    width: 85px;
+  }
+}
+

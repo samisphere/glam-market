@@ -176,7 +176,27 @@ main {
   object-fit: contain;
 }
 
+.added-to-cart {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--important-text);
+  font-weight: 700;
+  visibility: hidden;
+  opacity: 0;                       
+  transform: translateY(1px);       
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
 
+.added-to-cart img {
+  width: 18px;
+  height: 18px;
+}
+.added-to-cart.visible {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+}
 /* =========================================
    6. PRODUCT ACTIONS
 ========================================= */
@@ -351,16 +371,11 @@ main {
 .product-container {
   display: flex;
   flex-direction: column;
-
   min-width: 0;
-  min-height: 350px;
-
   padding: 15px;
-
   background-color: #ffffff;
   border: 1px solid var(--input-box-border);
   border-radius: 12px;
-
   transition: transform 0.2s ease,
               box-shadow 0.2s ease;
 }
@@ -368,9 +383,15 @@ main {
 .product-container:hover {
   transform: translateY(-3px);
   box-shadow: 0 4px 15px rgba(29, 27, 32, 0.08);
+  cursor: pointer;
 }
 
-
+.quantity-plus:disabled,
+.quantity-minus:disabled {
+  color: #888;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
 /* Suggested product image */
 
 /* specific selector prevents conflict
@@ -379,14 +400,11 @@ main {
 .product-container .product-image-container {
   width: 100%;
   height: 155px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   padding: 5px;
   margin-bottom: 12px;
-
   border: none;
   border-radius: 0;
 }
@@ -460,7 +478,6 @@ main {
   align-items: center;
   justify-content: center;
   gap: 10px;
-
   border: none;
   border-radius: 10px;
 

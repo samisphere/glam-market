@@ -890,11 +890,9 @@ empty-cart-container {
   inset: 0;
   background: rgba(29, 27, 32, 0.45);
   backdrop-filter: blur(5px);
-
   display: none;
   justify-content: center;
   align-items: center;
-
   z-index: 1000;
 }
 

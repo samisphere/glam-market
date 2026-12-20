@@ -1,12 +1,12 @@
 import { cart, addToCart, updateCartQunatity } from "../data/cart.js";
-import { products } from "../data/products.js";
+import { getProductIndex, products } from "../data/products.js";
 import { getUser } from "../data/user.js";
 import { loadSearch } from "./search/search.js";
 let productsHTML = "";
 products.forEach((product) => {
   productsHTML += `
-          <div class="product-container">
-          <div class="product-image-container">
+          <div class="product-container" >
+          <div class="product-image-container" data-product-id="${product.id}">
             <img src="assets/${product.image}" alt="" />
           </div>
           <div class="product-name">${product.getName()}</div>
@@ -40,6 +40,16 @@ products.forEach((product) => {
   `;
 });
 document.querySelector(".products-grid").innerHTML = productsHTML;
+
+document.querySelector('.products-grid').addEventListener('click', (event) => {
+  const productContainer = event.target.closest(".product-image-container")
+  if (!productContainer) return;
+  const productId = productContainer.dataset.productId
+  const productIndex = getProductIndex(productId)
+  if (productIndex === -1) return
+  window.location.href = `pages/product_id_details.html?productIndex=${productIndex}`  
+ 
+})
 
 updateCartQunatity();
 

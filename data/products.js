@@ -194,3 +194,12 @@ export function getProduct(productId) {
   });
   return matchingProduct;
 }
+export function getProductIndex(productId) {
+  let productIndex
+  products.forEach((product, index) => {
+    if (productId === product.id) {
+      productIndex = index
+    }
+  })
+  return productIndex
+}

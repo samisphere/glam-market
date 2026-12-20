@@ -39,7 +39,7 @@ function saveToStorage() {
   localStorage.setItem("cart", JSON.stringify(cart));
 }
 export function updateCartItemQuantity(productId, newQuantity) {
-  const cartItem = cart.find(item => item.productId === productId);
+  const cartItem = cart.find((item) => item.productId === productId);
 
   if (cartItem) {
     cartItem.quantity = newQuantity;
@@ -63,4 +63,13 @@ export function updateCartQunatity() {
   });
 
   document.querySelector(".cart-ammount").innerHTML = cartQuantity;
+}
+export function getCartItemQuantity(productId) {
+  let quantity
+  cart.forEach((cartItem) => {
+    if (cartItem.productId === productId) {
+      quantity = cartItem.quantity
+    }
+  })
+  return quantity
 }

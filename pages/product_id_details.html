@@ -8,6 +8,7 @@
       href="../styles/components/headers/main_header.css"
     />
     <link rel="stylesheet" href="../styles/pages/product_id_details.css" />
+    <link rel="stylesheet" href="../styles/components/limit_popup.css" />
     <title>Product Details</title>
   </head>
   <body>
@@ -80,14 +81,28 @@
           <div class="main-product-price">QAR 45.00</div>
           <div class="product-volume-country-expiry">
             <div class="product-volume">
-              <img src="../assets/images/icons/volume.svg" alt="" class="volume" /> 30ml
+              <img
+                src="../assets/images/icons/volume.svg"
+                alt=""
+                class="volume"
+              />
+              30ml
             </div>
             <div class="product-expiry">
-              <img src="../assets/images/icons/lifeline-6.svg" alt="" class="lifeline"/>
+              <img
+                src="../assets/images/icons/lifeline-6.svg"
+                alt=""
+                class="lifeline"
+              />
               6 months
             </div>
             <div class="product-country">
-              <img src="../assets/images/icons/country.svg" alt="" class="flag" /> Qatar
+              <img
+                src="../assets/images/icons/country.svg"
+                alt=""
+                class="flag"
+              />
+              Qatar
             </div>
           </div>
           <div class="product-actions">
@@ -117,25 +132,35 @@
         </div>
       </div>
       <div class="suggested-products">
-        <div class="suggested-products-title">
-          <img src="../assets/images/icons/sparkle.svg" alt="" /> You may also
-          like <img src="../assets/images/icons/sparkle.svg" alt="" />
+        <div class="suggested-products-title available-suggestions">
+          <img src="../assets/images/icons/sparkle.svg" alt="" /> You may also like <img src="../assets/images/icons/sparkle.svg" alt="" />
+        </div>
+        <div class="suggested-products-title no-suggestions">
+          <img src="../assets/images/icons/sparkle.svg" alt="" /> No More Similar Products <img src="../assets/images/icons/sparkle.svg" alt="" />
         </div>
         <div class="products-grid">
-          <div class="product-container">
-            <div class="product-image-container">
-              <img src="/assets/images/products/eye/eye1.PNG" alt="" />
-            </div>
-            <div class="product-name">Eye</div>
-            <div class="product-rating">
-              <img src="../assets/images/ratings/rating-35.svg" alt="" />
-              <div class="product-rating-count">445</div>
-            </div>
-            <div class="product-price">QAR 45</div>
-            <div class="product-spacer"></div>
-            <button class="add-to-cart" data-product-id="${product.id}">
-              Add to Cart <img src="../assets/images/icons/cart.svg" alt="" />
-            </button>
+        </div>
+      </div>
+      <div class="limit-overlay">
+        <div class="limit-popup">
+          <img
+            src="../assets/images/illustrations/10items_smile.svg"
+            alt=""
+            class="limit-illustration"
+          />
+
+          <div class="limit-popup-title">
+            You can’t add more than 10 items !
+          </div>
+
+          <div class="limit-popup-message">
+            Trying to do a business huh?
+            <img src="../assets/images/illustrations/smirk.svg" alt="" /> No way
+            i will let you do that. Hi Hi Hi
+          </div>
+
+          <div class="limit-popup-buttons">
+            <button class="okay-button">Okay :)</button>
           </div>
         </div>
       </div>
