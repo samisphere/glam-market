@@ -17,8 +17,10 @@ export function handleAddToCart(productId, productQuantity, addedMessge) {
     addToCart(productId, quantity);
     updateCartQunatity();
     displayAddedMessage(addedMessge);
+    return true
   } else {
     showLimitPopup();
+    return false
   }
 }
 function displayAddedMessage(addedMessge) {

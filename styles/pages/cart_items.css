@@ -341,7 +341,7 @@ body {
    ORDER SUMMARY
 ===================================== */
 .order-container {
-  display: flex;
+  display: none;
   flex-direction: column;
   width: 100%;
   align-items: center;
@@ -352,7 +352,7 @@ body {
   order: -1;
 }
 .order-summary {
-  display: none;
+  display: block;
   order: 0;
   width: 100%;
   background-color: white;
@@ -456,6 +456,8 @@ body {
   background-color: #cccccc;
 }
 .add-more {
+  text-decoration: none;
+  text-align: center;
   width: 100%;
   padding: 10px;
   border: none;

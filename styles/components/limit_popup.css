@@ -66,6 +66,19 @@
   cursor: pointer;
 }
 
+p{
+  font-size: 14px;
+  line-height: 1.5;
+  color: #777;
+  text-align: center;
+  margin-top: 5px;
+  margin-bottom: 15px; 
+}
+
+p:first-of-type {
+  color: #a65f70;
+  font-weight: 500;
+}
 
 /* Tablet */
 @media (max-width: 768px) {
@@ -161,4 +174,3 @@
     width: 85px;
   }
 }
-

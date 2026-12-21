@@ -8,15 +8,15 @@ import {
   deliveryOptions,
   getDeliveryOption,
 } from "../../data/delivery_options.js";
-import { getProduct, products } from "../../data/products.js";
+import { getProduct, getProductIndex, products } from "../../data/products.js";
 import { formatCurrency } from "../utils/money.js";
 import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
 import { renderPaymentService } from "./payment.js";
+import { handleAddToCart } from "../components/handle_add_to_cart.js";
 
 export function renderOrderSummary() {
   let cartSummary = "";
-  let productsHTML = "";
-  const orderSummary = document.querySelector(".order-summary");
+  const orderSummary = document.querySelector(".order-container");
   if (cart.length > 0) {
     document.querySelector(".empty-cart-container").style.display = "none";
     document.querySelector(".cart-title").style.display = "block";
@@ -69,33 +69,12 @@ export function renderOrderSummary() {
   `;
     });
   } else {
-    document.querySelector(".cart-title").style.display = "none";
     document.querySelector(".empty-cart-container").style.display = "block";
-    document.querySelector(".order-container").style.display = "none";
-    document.querySelector(".ordered-products").innerHTML = "";
     document.querySelector(".cart-title").style.display = "none";
-    products.forEach((product) => {
-      productsHTML += `
-      <div class="product-container">
-        <div class="product-image-container">
-        <img src="../assets/${product.image}" alt="" />
-        </div>
-        <div class="product-name">${product.getName()}</div>
-        <div class="product-rating">
-        <img src="../assets/${product.getStarURL()}" alt="" />
-        <div class="product-rating-count">${product.rating.count}</div>
-        </div>
-        <div class="product-price">${product.getPrice()}</div>
-        <div class="product-spacer"></div>
-        <button class="add-to-cart" data-product-id="${product.id}">
-          Add to Cart <img src="../assets/images/icons/cart.svg" alt="" />
-        </button>
-      </div>
-      `;
-    });
+    document.querySelector(".order-container").style.display = "none";
   }
+  document.querySelector(".ordered-products").innerHTML = "";
   document.querySelector(".ordered-products").innerHTML = cartSummary;
-  document.querySelector(".products-grid").innerHTML = productsHTML;
 
   function deliveryOptionHTML(matchingProduct, cartItem) {
     let html = "";
@@ -126,6 +105,7 @@ export function renderOrderSummary() {
       removeProduct(productId);
       updateCartQuantity();
       renderPaymentService();
+      renderOrderSummary();
     });
   });
   document.querySelectorAll(".update").forEach((updateButton) => {
@@ -168,10 +148,11 @@ export function renderOrderSummary() {
     );
     const quantityLabel = product.querySelector(".quantity-label");
     if (updateButton.textContent.trim() === "Update") {
-      updateButton.innerHTML = '<img src="../assets/images/icons/check.svg"> Done';
+      updateButton.innerHTML =
+        '<img src="../assets/images/icons/check.svg"> Done';
       minusButton.onclick = () => {
         cart.forEach((cartItem) => {
-          if (cartItem.productId === productId && cartItem.quantity >= 1) {
+          if (cartItem.productId === productId && cartItem.quantity > 1) {
             cartItem.quantity--;
             product.querySelector(".quantity-value").textContent =
               `${cartItem.quantity}`;
@@ -182,7 +163,7 @@ export function renderOrderSummary() {
       };
       plusButton.onclick = () => {
         cart.forEach((cartItem) => {
-          if (cartItem.productId === productId && cartItem.quantity <= 10) {
+          if (cartItem.productId === productId && cartItem.quantity < 10) {
             cartItem.quantity++;
             product.querySelector(".quantity-value").textContent =
               `${cartItem.quantity}`;
@@ -193,7 +174,8 @@ export function renderOrderSummary() {
         });
       };
     } else if (updateButton.textContent.trim() === "Done") {
-      updateButton.innerHTML = '<img src="../assets/images/icons/repeat.svg"> Update';
+      updateButton.innerHTML =
+        '<img src="../assets/images/icons/repeat.svg"> Update';
       quantityEditor.classList.remove("quantity-editor-visible");
 
       updateCartItemQuantity(productId, cartQuantity);
@@ -206,5 +188,60 @@ export function renderOrderSummary() {
     updateButtons(cartQuantity);
   }
 }
+function renderSuggestedProduct() {
+  let productsHTML = "";
+  products.forEach((product) => {
+    productsHTML += `
+      <div class="product-container">
+        <div class="product-image-container" data-product-id="${product.id}">
+        <img src="../assets/${product.image}" alt="" />
+        </div>
+        <div class="product-name">${product.getName()}</div>
+        <div class="product-rating">
+        <img src="../assets/${product.getStarURL()}" alt="" />
+        <div class="product-rating-count">${product.rating.count}</div>
+        </div>
+        <div class="product-price">${product.getPrice()}</div>
+        <div class="product-spacer"></div>
+        <div class="added-to-cart">
+          <img src="../assets/images/icons/checkbox.svg" alt="" /> Added
+        </div>
+        <button class="add-to-cart" data-product-id="${product.id}">
+          Add to Cart <img src="../assets/images/icons/cart.svg" alt="" />
+        </button>
+      </div>
+      `;
+  });
+
+  document.querySelector(".products-grid").innerHTML = productsHTML;
+}
 renderOrderSummary();
 renderPaymentService();
+renderSuggestedProduct()
+
+//add to cart for suggested products
+document.querySelector(".products-grid").addEventListener("click", (event) => {
+  // Add to Cart functionality
+  const addCartButton = event.target.closest(".add-to-cart");
+  if (addCartButton) {
+    event.stopPropagation();
+    const productContainer = addCartButton.closest(".product-container");
+    const addedMessage = productContainer.querySelector(".added-to-cart");
+    const productId = addCartButton.dataset.productId;
+
+    const addedSuccessfully = handleAddToCart(productId, 1, addedMessage);
+    if (addedSuccessfully) {
+      renderOrderSummary();
+      renderPaymentService();
+    }
+    return;
+  }
+
+  // Product navigation
+  const productContainer = event.target.closest(".product-image-container");
+  if (!productContainer) return;
+  const productId = productContainer.dataset.productId;
+  const productIndex = getProductIndex(productId);
+  if (productIndex === -1) return;
+  window.location.href = `product_id_details.html?productIndex=${productIndex}`;
+});

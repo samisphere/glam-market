@@ -61,10 +61,12 @@ export function updateCartQunatity() {
   cart.forEach((cartItem) => {
     cartQuantity += cartItem.quantity;
   });
-
-  document.querySelector(".cart-ammount").innerHTML = cartQuantity;
+  const cartAmount = document.querySelector(".cart-ammount");
+  if (cartAmount) {
+    cartAmount.textContent = cartQuantity;
+  }
 }
 export function getCartItemQuantity(productId) {
-  const cartItem = cart.find((cartItem) => cartItem.productId === productId)
-  return cartItem? cartItem.quantity : 0
+  const cartItem = cart.find((cartItem) => cartItem.productId === productId);
+  return cartItem ? cartItem.quantity : 0;
 }

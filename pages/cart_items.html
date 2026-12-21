@@ -6,6 +6,7 @@
     <link rel="stylesheet" href="../styles/pages/cart_items.css" />
     <link rel="stylesheet" href="../styles/components/headers/sub_header.css" />
     <link rel="stylesheet" href="../styles/components/products_card.css" />
+    <link rel="stylesheet" href="../styles/components/limit_popup.css">
     <title>Cart</title>
   </head>
   <body>
@@ -25,62 +26,101 @@
         <img src="/assets/images/illustrations/bow-tie.svg" alt="" />
       </div>
     </header>
+
     <div class="main">
       <div class="cart-title">Review your order</div>
+
       <div class="order-details">
+        <!-- Cart products -->
         <div class="ordered-products"></div>
+
+        <!-- Empty cart message -->
         <div class="empty-cart-container">
           <div class="empty-cart-message">
             <img src="/assets/images/illustrations/girl_loading.svg" alt="" />
+
             <div class="empty-cart-content">
               <img src="/assets/images/icons/empty-cart.svg" alt="" />
+
               <div class="empty-cart-title">
                 Your cart is empty.
                 <div class="empty-cart-subtitle">Add items in your cart</div>
               </div>
             </div>
-            <a class="shop-now-button" href="../glam_market.html">Shop Now</a>
-          </div>
-          <div class="suggestions-container">
-            <div class="suggestions-title">
-              <img src="/assets/images/icons/sparkle.svg" alt="" />
-              You might like to fill it with
-              <img src="/assets/images/icons/sparkle.svg" alt="" />
-            </div>
-            <div class="products-grid"></div>
+
+            <a class="shop-now-button" href="../glam_market.html"> Shop Now </a>
           </div>
         </div>
+
+        <!-- Order summary -->
         <div class="order-container">
           <img src="/assets/images/illustrations/girl-thinking.svg" alt="" />
+
           <div class="order-summary">
             <div class="order-title">Order Summary</div>
+
             <div class="items-shipping">
               <div class="items">
                 <div class="item-label">
-                  Items ( <span class="item-quantity"></span> )
+                  Items (<span class="item-quantity"></span>)
                 </div>
-
                 <div class="total-items-price">QAR 0</div>
               </div>
+
               <div class="shipping">
                 Shipping & handling
                 <div class="shipping-price">QAR 0</div>
               </div>
             </div>
+
             <div class="total-button">
               <div class="order-total">
                 Order Total
                 <div class="total-price">QAR 0.00</div>
               </div>
               <button class="checkout-button">Checkout</button>
-              <a href="../glam_market.html"
-                ><button class="add-more">Add More</button></a
-              >
+              <a href="../glam_market.html" class="add-more"> Add More </a>
             </div>
           </div>
         </div>
       </div>
+
+      <!-- Suggested products - independent of cart state -->
+      <div class="suggestions-container">
+        <div class="suggestions-title">
+          <img src="/assets/images/icons/sparkle.svg" alt="" />
+          Beauty Picks for You
+          <img src="/assets/images/icons/sparkle.svg" alt="" />
+        </div>
+
+        <div class="products-grid"></div>
+      </div>
+      <div class="limit-overlay">
+        <div class="limit-popup">
+          <img
+            src="../assets/images/illustrations/10items_smile.svg"
+            alt=""
+            class="limit-illustration"
+          />
+
+          <div class="limit-popup-title">
+            You can’t add more than 10 items !
+          </div>
+
+          <div class="limit-popup-message">
+            Trying to do a business huh?
+            <img src="../assets/images/illustrations/smirk.svg" alt="" /> No way
+            I will let you do that. Hi Hi Hi.
+          </div>
+          <p>Head over to your cart to adjust your quantities and try again!</p>
+
+          <div class="limit-popup-buttons">
+            <button class="okay-button">Okay :)</button>
+          </div>
+        </div>
+      </div>
     </div>
+
     <div class="login-overlay">
       <div class="login-popup">
         <img
@@ -97,7 +137,9 @@
 
         <div class="login-popup-buttons">
           <button class="cancel-login">Go Back</button>
-          <a href="../pages/accounts/login.html" class="go-to-login"> Log In </a>
+          <a href="../pages/accounts/login.html" class="go-to-login">
+            Log In
+          </a>
         </div>
       </div>
     </div>
