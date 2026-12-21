@@ -1,0 +1,143 @@
+/* =========================
+   SHOP PAGE
+========================= */
+
+body {
+  margin: 0;
+  background-color: var(--default-background);
+  color: var(--default-text-color);
+  font-family: inherit;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  min-height: calc(100vh - 200px);
+  width: 100%;
+  background-color: var(--default-background);
+}
+
+/* =========================
+   CATEGORY SIDEBAR
+========================= */
+
+.categories {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 10px;
+  background-color: var(--header-background);
+  border-right: 1px solid var(--border-bottom);
+}
+
+.categories > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 55px;
+  padding: 10px 12px;
+
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--default-text-color);
+
+  border-radius: 8px;
+  cursor: pointer;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.categories > div:hover {
+  background-color: var(--hover);
+  color: var(--important-text);
+  transform: translateX(3px);
+}
+
+.categories > div img {
+  width: 23px;
+  height: 23px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* Active category */
+.categories > div.active {
+  background-color: var(--hover);
+  color: var(--important-text);
+}
+
+/* =========================
+   PRODUCTS AREA
+========================= */
+
+.products-grid {
+  padding: 22px;
+  align-content: start;
+  background-color: #fffafa;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 900px) {
+  main {
+    grid-template-columns: 105px minmax(0, 1fr);
+  }
+
+  .categories {
+    padding: 15px 7px;
+    gap: 8px;
+  }
+
+  .categories > div {
+    gap: 8px;
+    padding: 9px 7px;
+    font-size: 15px;
+  }
+
+  .categories > div img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .products-grid {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 600px) {
+  main {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .categories {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 8px;
+    padding: 10px 12px;
+    border-right: none;
+    border-bottom: 1px solid var(--border-bottom);
+  }
+
+  .categories > div {
+    flex-shrink: 0;
+    min-height: 42px;
+    padding: 8px 12px;
+    font-size: 13px;
+    gap: 6px;
+  }
+
+  .categories > div img {
+    width: 17px;
+    height: 17px;
+  }
+
+  .products-grid {
+    padding: 12px;
+  }
+}

@@ -7,6 +7,9 @@
       rel="stylesheet"
       href="../styles/components/headers/main_header.css"
     />
+    <link rel="stylesheet" href="../styles/components/products_card.css" />
+    <link rel="stylesheet" href="../styles/pages/shop.css" />
+    <link rel="stylesheet" href="../styles/components/limit_popup.css">
     <title>Shop</title>
   </head>
   <body>
@@ -65,6 +68,86 @@
         </div>
       </div>
     </header>
-    <h1>Needs Working</h1>
+    <main>
+      <div class="categories">
+        <div class="all-categories active">
+          <img src="/assets/images/icons/all-category.svg" alt="" /> All
+        </div>
+        <div class="face-categories">
+          <img src="/assets/images/icons/faces-category.svg" alt="" /> Face
+        </div>
+        <div class="eye-categories">
+          <img src="/assets/images/icons/eyes-category.svg" alt="" /> Eye
+        </div>
+        <div class="lips-categories">
+          <img src="/assets/images/icons/lips-category.svg" alt="" /> Lips
+        </div>
+        <div class="Nails-categories">
+          <img src="/assets/images/icons/nails-category.svg" alt="" /> Nails
+        </div>
+      </div>
+      <div class="products-grid">
+        <div class="product-container">
+          <div class="product-image-container" data-product-id="${product.id}">
+            <img src="../assets/images/products/eye/eye1.PNG" alt="" />
+          </div>
+          <div class="product-name">any anme</div>
+          <div class="product-rating">
+            <img src="../assets/images/ratings/rating-0.svg" alt="" />
+            <div class="product-rating-count">10</div>
+          </div>
+          <div class="product-price">QAR 200</div>
+          <div class="product-spacer"></div>
+          <div class="added-to-cart">
+            <img src="../assets/images/icons/checkbox.svg" alt="" /> Added
+          </div>
+          <button class="add-to-cart" data-product-id="${product.id}">
+            Add to Cart <img src="../assets/images/icons/cart.svg" alt="" />
+          </button>
+        </div>
+        <div class="product-container">
+          <div class="product-image-container" data-product-id="${product.id}">
+            <img src="../assets/images/products/eye/eye1.PNG" alt="" />
+          </div>
+          <div class="product-name">any anme</div>
+          <div class="product-rating">
+            <img src="../assets/images/ratings/rating-0.svg" alt="" />
+            <div class="product-rating-count">10</div>
+          </div>
+          <div class="product-price">QAR 200</div>
+          <div class="product-spacer"></div>
+          <div class="added-to-cart">
+            <img src="../assets/images/icons/checkbox.svg" alt="" /> Added
+          </div>
+          <button class="add-to-cart" data-product-id="${product.id}">
+            Add to Cart <img src="../assets/images/icons/cart.svg" alt="" />
+          </button>
+        </div>
+      </div>
+      <div class="limit-overlay">
+        <div class="limit-popup">
+          <img
+            src="../assets/images/illustrations/10items_smile.svg"
+            alt=""
+            class="limit-illustration"
+          />
+
+          <div class="limit-popup-title">
+            You can’t add more than 10 items !
+          </div>
+
+          <div class="limit-popup-message">
+            Trying to do a business huh?
+            <img src="../assets/images/illustrations/smirk.svg" alt="" /> No way
+            I will let you do that. Hi Hi Hi.
+          </div>
+          <p>Head over to your cart to adjust your quantities and try again!</p>
+
+          <div class="limit-popup-buttons">
+            <button class="okay-button">Okay :)</button>
+          </div>
+        </div>
+      </div>
+    </main>
   </body>
 </html>
