@@ -5,6 +5,7 @@ import {
   updateCartQunatity,
 } from "../data/cart.js";
 import { getProductIndex, products } from "../data/products.js";
+import { handleAddToCart } from "./components/handle_add_to_cart.js";
 import { showLimitPopup } from "./components/limit_popup.js";
 import { loadSearch } from "./search/search.js";
 import { updateProfile } from "./utils/update_profile.js";
@@ -113,27 +114,10 @@ updateButtons();
 //add to cart
 const addedMessge = document.querySelector(".added-to-cart");
 document.querySelector(".add-to-cart-button").addEventListener("click", () => {
-  const existingCartItemQuantity = getCartItemQuantity(product.id);
-  const existingProductQuantity = existingCartItemQuantity
-    ? existingCartItemQuantity
-    : 1;
-  const quantity = Number(productQuantity.textContent);
-  const totalQuantity = existingProductQuantity + quantity;
-  if (totalQuantity <= 10) {
-    addToCart(product.id, quantity);
-    updateCartQunatity();
-    displayAddedMessage(addedMessge);
-  } else {
-    showLimitPopup();
-  }
+  handleAddToCart(product.id, productQuantity, addedMessge)
 });
 
-function displayAddedMessage(addedMessge) {
-  addedMessge.classList.add("visible");
-  setTimeout(() => {
-    addedMessge.classList.remove("visible");
-  }, 1500);
-}
+
 
 const suggestedProducts = document.querySelector(".products-grid");
 let suggestedProductsHTML = "";
