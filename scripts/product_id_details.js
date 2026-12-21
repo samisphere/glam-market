@@ -79,8 +79,7 @@ productDetails.innerHTML = productDetailsHTML;
 const minusButton = document.querySelector(".quantity-minus");
 const plusButton = document.querySelector(".quantity-plus");
 let productQuantity = document.querySelector(".quantity-value");
-const existingItem = cart.find((cartItem) => cartItem.productId === product.id);
-let quantity = existingItem ? existingItem.quantity : 1;
+let quantity = 1;
 productQuantity.innerHTML = quantity;
 function updateButtons() {
   plusButton.disabled = quantity >= 10;

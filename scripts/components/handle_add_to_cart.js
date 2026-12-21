@@ -1,17 +1,24 @@
-import { addToCart, getCartItemQuantity, updateCartQunatity } from "../../data/cart.js";
+import {
+  addToCart,
+  getCartItemQuantity,
+  updateCartQunatity,
+} from "../../data/cart.js";
 import { showLimitPopup } from "./limit_popup.js";
 
 export function handleAddToCart(productId, productQuantity, addedMessge) {
-  const productQuantityInCart = getCartItemQuantity(productId)
-  const selectedProductQuantity = productQuantityInCart ? productQuantityInCart : 1
-  const quantity = Number(productQuantity.textContent)
-  const totalQuantity = quantity + selectedProductQuantity
+  const existingProductQuantity = getCartItemQuantity(productId);
+  const quantity = Number(
+    typeof productQuantity === "number"
+      ? productQuantity
+      : productQuantity.textContent,
+  );
+  const totalQuantity = quantity + existingProductQuantity;
   if (totalQuantity <= 10) {
     addToCart(productId, quantity);
-    updateCartQunatity()
-    displayAddedMessage(addedMessge)
+    updateCartQunatity();
+    displayAddedMessage(addedMessge);
   } else {
-    showLimitPopup()
+    showLimitPopup();
   }
 }
 function displayAddedMessage(addedMessge) {

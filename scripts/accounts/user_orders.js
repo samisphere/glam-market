@@ -19,8 +19,6 @@ const welcomeTitle = document.querySelector(".welcome-title");
 welcomeTitle.innerHTML = `${matchedUser.getFirstName()}'s Orders`;
 
 const userOrders = getUserOrders(matchedUser.id)
-console.log(matchedUser.id);
-console.log(userOrders);
 
 if (userOrders.length === 0) {
   document.querySelector(".page-details-title").style.display = "none";

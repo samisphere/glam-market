@@ -23,7 +23,7 @@ document.querySelector(".total-items-price").textContent =
 document.querySelector(".shipping-price").textContent = order.shippingCost;
 document.querySelector(".total-price").textContent = order.totalPrice;
 document.querySelector(".continue").addEventListener("click", () => {
-  window.location.href = "glam_market.html";
+  window.location.href = "../glam_market.html";
 });
 document.querySelector(".view-details").addEventListener("click", () => {
   const orderIndex = getOrderIndex(order.id)

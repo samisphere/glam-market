@@ -64,7 +64,6 @@
   gap: 16px;
 }
 
-
 /* NAVIGATION CARDS CONTAINER */
 
 .navigations-container {
@@ -93,8 +92,9 @@
   font-weight: 600;
   text-decoration: none;
 
-  transition: transform 0.2s ease,
-              background-color 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .navigation-card:hover {
@@ -150,7 +150,6 @@
   font-size: 22px;
   font-weight: 700;
   color: var(--important-text);
-  
 }
 
 /* VIEW ALL */
@@ -201,15 +200,31 @@
   min-width: 0;
 }
 
-.product-information > img {
-  width: 58px;
-  height: 62px;
-  flex-shrink: 0;
+.product-images {
+  position: relative;
+  width: 200px;
+  height: 200px;
+}
 
-  object-fit: contain;
-  border: 1px solid var(--important-icon-color);
-  border-radius: 11px;
-  background-color: white;
+.product-images img {
+  position: absolute;
+  width: 130px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: solid 1px var(--border-bottom);
+}
+
+.main-image {
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+.second-image {
+  bottom: 0;
+  right: 0;
+  z-index: 2;
 }
 
 .product-order-summary {
@@ -277,7 +292,6 @@
 /* TABLETS */
 
 @media (max-width: 1000px) {
-
   .account-navigations {
     min-width: 190px;
     width: 23%;
@@ -308,7 +322,6 @@
 /* MOBILE */
 
 @media (max-width: 650px) {
-
   .main {
     flex-direction: column;
     padding: 10px;
@@ -356,6 +369,31 @@
     align-items: flex-start;
     flex-direction: column;
   }
+  .product-images {
+    position: relative;
+    width: 120px;
+    height: 110px;
+    flex-shrink: 0;
+  }
+
+  .product-images img {
+    position: absolute;
+    width: 75px;
+    height: 85px;
+    object-fit: contain;
+  }
+
+  .main-image {
+    top: 0;
+    left: 0;
+    z-index: 1;
+  }
+
+  .second-image {
+    bottom: 0;
+    right: 0;
+    z-index: 2;
+  }
 
   .product-status-details {
     width: 100%;
@@ -366,4 +404,15 @@
     font-size: 18px;
   }
 }
+/* SMALL TABLET */
+@media (max-width: 750px) {
+  .product-images {
+    width: 120px;
+    height: 110px;
+  }
 
+  .product-images img {
+    width: 80px;
+    height: 90px;
+  }
+}

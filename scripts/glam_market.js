@@ -1,6 +1,7 @@
 import { cart, addToCart, updateCartQunatity } from "../data/cart.js";
 import { getProductIndex, products } from "../data/products.js";
 import { getUser } from "../data/user.js";
+import { handleAddToCart } from "./components/handle_add_to_cart.js";
 import { loadSearch } from "./search/search.js";
 let productsHTML = "";
 products.forEach((product) => {
@@ -15,20 +16,6 @@ products.forEach((product) => {
             <div class="product-rating-count">${product.rating.count}</div>
           </div>
           <div class="product-price">${product.getPrice()}</div>
-          <div class="product-quantity">
-            <select class="quantity-select">
-              <option selected value="1">1</option>
-              <option value="2">2</option>
-              <option value="3">3</option>
-              <option value="4">4</option>
-              <option value="5">5</option>
-              <option value="6">6</option>
-              <option value="7">7</option>
-              <option value="8">8</option>
-              <option value="9">9</option>
-              <option value="10">10</option>
-            </select>
-          </div>
           <div class="product-spacer"></div>
           <div class="added-to-cart">
             <img src="assets/images/icons/checkbox.svg" alt="" /> Added
@@ -41,38 +28,35 @@ products.forEach((product) => {
 });
 document.querySelector(".products-grid").innerHTML = productsHTML;
 
-document.querySelector('.products-grid').addEventListener('click', (event) => {
-  const productContainer = event.target.closest(".product-image-container")
-  if (!productContainer) return;
-  const productId = productContainer.dataset.productId
-  const productIndex = getProductIndex(productId)
-  if (productIndex === -1) return
-  window.location.href = `pages/product_id_details.html?productIndex=${productIndex}`  
- 
-})
+document.querySelector(".products-grid").addEventListener("click", (event) => {
 
-updateCartQunatity();
+  // Add to Cart functionality
+  const addCartButton = event.target.closest(".add-to-cart");
 
-function displayAddedMessage(addedMessge) {
-  addedMessge.classList.add("visible");
-  setTimeout(() => {
-    addedMessge.classList.remove("visible");
-  }, 1500);
-}
+  if (addCartButton) {
+    event.stopPropagation();
 
-document.querySelectorAll(".add-to-cart").forEach((addCartButton) => {
-  addCartButton.addEventListener("click", () => {
     const productContainer = addCartButton.closest(".product-container");
-    const selectQuantity = productContainer.querySelector(".quantity-select");
-    const quantity = Number(selectQuantity.value);
+    const addedMessage = productContainer.querySelector(".added-to-cart");
     const productId = addCartButton.dataset.productId;
-    const addedMessge = productContainer.querySelector(".added-to-cart");
 
-    displayAddedMessage(addedMessge);
-    addToCart(productId, quantity);
-    updateCartQunatity();
-  });
+    handleAddToCart(productId, 1, addedMessage);
+    return;
+  }
+
+  // Product navigation
+  const productContainer = event.target.closest(".product-image-container");
+
+  if (!productContainer) return;
+
+  const productId = productContainer.dataset.productId;
+  const productIndex = getProductIndex(productId);
+
+  if (productIndex === -1) return;
+
+  window.location.href = `pages/product_id_details.html?productIndex=${productIndex}`;
 });
+updateCartQunatity()
 
 loadSearch();
 

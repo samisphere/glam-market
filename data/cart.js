@@ -65,11 +65,6 @@ export function updateCartQunatity() {
   document.querySelector(".cart-ammount").innerHTML = cartQuantity;
 }
 export function getCartItemQuantity(productId) {
-  let quantity
-  cart.forEach((cartItem) => {
-    if (cartItem.productId === productId) {
-      quantity = cartItem.quantity
-    }
-  })
-  return quantity
+  const cartItem = cart.find((cartItem) => cartItem.productId === productId)
+  return cartItem? cartItem.quantity : 0
 }
