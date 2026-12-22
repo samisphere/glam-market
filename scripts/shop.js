@@ -1,10 +1,12 @@
 import { updateCartQunatity } from "../data/cart.js";
 import { getProductIndex, products } from "../data/products.js";
 import { handleAddToCart } from "./components/handle_add_to_cart.js";
+import { loadSearch } from "./search/search.js";
 import { updateProfile } from "./utils/update_profile.js";
 
 updateCartQunatity()
 updateProfile()
+loadSearch()
 
 const productsPerPage = 3;
 let currentPage = 1;
