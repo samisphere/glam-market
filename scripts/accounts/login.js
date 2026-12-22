@@ -5,8 +5,10 @@ const passwordInput = document.querySelector(".password");
 const emailField = document.querySelector(".js-email");
 const passwordField = document.querySelector(".js-password");
 const loginButton = document.querySelector(".login-button");
+const loginForm = document.querySelector(".login-form");
 
-loginButton.addEventListener("click", () => {
+loginForm.addEventListener("submit", () => {
+  event.preventDefault()
   if (emailInput.value.trim() === "") {
     emailField.classList.add("empty");
   } else {

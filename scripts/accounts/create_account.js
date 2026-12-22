@@ -9,6 +9,7 @@ const emailField = document.querySelector(".js-email");
 const passwordField = document.querySelector(".js-password");
 const confirmPasswordField = document.querySelector(".js-confirm-password");
 const createAccountButton = document.querySelector(".create_account-button");
+const createAccountForm = document.querySelector(".create-account-form");
 
 //password eye icon
 const eyeButton = document.querySelector(".eye");
@@ -33,7 +34,8 @@ confirmEyeButton.addEventListener("click", () => {
 });
 const users = getUsers()
 
-createAccountButton.addEventListener("click", () => {
+createAccountForm.addEventListener("submit", (event) => {
+  event.preventDefault()
   if (fullNameInput.value.trim() === "") {
     fullNameField.classList.add("empty");
   }
@@ -79,8 +81,8 @@ createAccountButton.addEventListener("click", () => {
     isPasswordValid() && emailInput.checkValidity() && !isEmailExists(emailInput.value)
   ) {
     const user = {
-      fullName: fullNameInput.value,
-      email: emailInput.value,
+      fullName: fullNameInput.value.trim(),
+      email: emailInput.value.trim(),
       password: passwordInput.value,
       addressc: [],
       orders: [],
