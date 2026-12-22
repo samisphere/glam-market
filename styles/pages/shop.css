@@ -1,3 +1,30 @@
+@font-face {
+  font-family: "Quicksand";
+  src: url("../../../assets/fonts/Quicksand-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Quicksand";
+  src: url("../../../assets/fonts/Quicksand-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Quicksand";
+  src: url("../../../assets/fonts/Quicksand-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Quicksand";
+  src: url("../../../assets/fonts/Quicksand-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
 /* =========================
    SHOP PAGE
 ========================= */
@@ -6,7 +33,8 @@ body {
   margin: 0;
   background-color: var(--default-background);
   color: var(--default-text-color);
-  font-family: inherit;
+  font-family: "Quicksand";
+  font-weight: 500;
 }
 
 main {
@@ -78,7 +106,38 @@ main {
   align-content: start;
   background-color: #fffafa;
 }
+.pagination {
+  grid-column: 2 / -1;
 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+
+  width: 100%;
+  margin: 30px 0 40px;
+  padding: 20px 0;
+  box-sizing: border-box;
+}
+
+.pagination button {
+  min-width: 100px;
+  padding: 12px 18px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: white;
+  cursor: pointer;
+}
+
+.pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.page-info {
+  text-align: center;
+  min-width: 90px;
+}
 /* =========================
    RESPONSIVE DESIGN
 ========================= */
