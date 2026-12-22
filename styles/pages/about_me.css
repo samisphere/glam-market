@@ -1,0 +1,629 @@
+@font-face {
+  font-family: "Quicksand";
+  src: url("../../assets/fonts/Quicksand-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Quicksand";
+  src: url("../../assets/fonts/Quicksand-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Quicksand";
+  src: url("../../assets/fonts/Quicksand-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Quicksand";
+  src: url("../../assets/fonts/Quicksand-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+/* =========================
+   ABOUT PAGE
+========================= */
+
+body {
+  margin: 0;
+  background-color: var(--default-background);
+  color: var(--default-text-color);
+  font-family: "Quicksand", sans-serif;
+  font-weight: 500;
+}
+
+.about-page {
+  width: 100%;
+  padding: 20px 30px;
+  box-sizing: border-box;
+  background-color: #fffafa;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+  width: 100%;
+  background-color: #fff0f0;
+  border-bottom: 1px solid #e8caca;
+}
+
+.header-main {
+  min-height: 130px;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  align-items: center;
+  padding: 10px 35px;
+  position: relative;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+}
+
+.header-logo img {
+  width: 145px;
+  height: auto;
+  object-fit: contain;
+}
+
+.header-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  align-self: start;
+  padding-top: 20px;
+}
+
+.header-navigation a {
+  text-decoration: none;
+  color: var(--default-text-color);
+  font-size: 16px;
+  font-weight: 700;
+  transition: color 0.2s ease;
+}
+
+.header-navigation a:hover,
+.header-navigation a.active {
+  color: var(--important-text);
+}
+
+.header-illustration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  align-self: end;
+  grid-column: 2;
+  grid-row: 1;
+  margin-top: 48px;
+  pointer-events: none;
+}
+
+.header-illustration img {
+  width: 200px;
+  height: 65px;
+  object-fit: contain;
+}
+
+
+/* =========================
+   COMMON SECTION STYLING
+========================= */
+
+.about-introduction,
+.about-me-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 20px;
+  padding: 18px;
+  border: 1px solid var(--border-bottom);
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-sizing: border-box;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 23px;
+  font-weight: 700;
+  margin: 0 0 18px;
+}
+
+.section-heading img {
+  width: 23px;
+  height: 23px;
+  object-fit: contain;
+}
+
+.about-introduction p,
+.about-me-content p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #666666;
+  margin: 12px 0;
+}
+
+.introduction-welcome,
+.personal-introduction {
+  color: var(--default-text-color) !important;
+  font-weight: 600;
+}
+
+
+/* =========================
+   ABOUT GLAM MARKET
+========================= */
+
+.about-introduction {
+  grid-template-columns: minmax(0, 1fr) 200px;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.about-introduction-content {
+  min-width: 0;
+}
+
+.about-introduction-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.about-introduction-image img {
+  width: 100%;
+  max-width: 190px;
+  height: auto;
+  object-fit: contain;
+}
+
+
+/* =========================
+   WEBSITE FEATURE CARDS
+========================= */
+
+.website-features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.website-feature-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-color: #fff0f0;
+  border-radius: 12px;
+  padding: 12px 10px;
+  min-height: 125px;
+  box-sizing: border-box;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.website-feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 5px 12px rgba(145, 75, 82, 0.10);
+}
+
+.website-feature-card img {
+  width: 65px;
+  height: 55px;
+  object-fit: contain;
+  margin-bottom: 5px;
+}
+
+.website-feature-card h3 {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 3px 0;
+}
+
+.website-feature-card p {
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: center;
+  margin: 3px 0;
+  color: #555555;
+}
+
+
+/* =========================
+   MEET THE GIRL
+========================= */
+
+.about-me-section {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 35px;
+}
+
+.about-me-image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.about-me-image > img {
+  width: 100%;
+  max-width: 330px;
+  height: auto;
+  object-fit: contain;
+}
+
+.about-me-content {
+  min-width: 0;
+}
+
+.about-me-content .section-heading {
+  margin-bottom: 18px;
+}
+
+.about-me-content h3 {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 12px 0 5px;
+}
+
+.about-me-content p {
+  margin: 8px 0;
+}
+
+
+/* =========================
+   TECHNOLOGY BADGES
+========================= */
+
+.technology-badges {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.technology-badges span {
+  background-color: #fff0f0;
+  color: var(--default-text-color);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 11px;
+  border-radius: 20px;
+}
+
+
+/* =========================
+   CONTACT SECTION
+========================= */
+
+.contact-section {
+  padding: 20px 15px;
+  text-align: center;
+  background-color: #ffffff;
+  border-radius: 12px;
+}
+
+.contact-section > h2 {
+  font-size: 25px;
+  font-weight: 700;
+  color: var(--important-text);
+  margin: 0 0 10px;
+}
+
+.contact-section > p {
+  font-size: 14px;
+  color: #666666;
+  margin: 0 0 20px;
+}
+
+.contact-content {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr) 160px;
+  align-items: center;
+  gap: 15px;
+}
+
+.contact-decoration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-decoration img {
+  width: 100%;
+  max-width: 145px;
+  height: auto;
+  object-fit: contain;
+}
+
+.contact-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  max-width: 570px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--default-text-color);
+  background-color: #fffafa;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 15px 8px;
+  min-height: 110px;
+  box-sizing: border-box;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--border-bottom);
+  box-shadow: 0 5px 12px rgba(145, 75, 82, 0.10);
+}
+
+.contact-card img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  margin-bottom: 7px;
+}
+
+.contact-card h3 {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 2px 0;
+}
+
+.contact-card p {
+  font-size: 13px;
+  color: #666666;
+  margin: 3px 0;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.about-footer {
+  text-align: center;
+  padding: 20px 10px 5px;
+}
+
+.about-footer p {
+  font-size: 12px;
+  color: #8b696b;
+  margin: 5px 0;
+}
+
+
+/* =========================
+   TABLET RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+  .about-page {
+    padding: 15px 20px;
+  }
+
+  .header-main {
+    padding: 10px 20px;
+    grid-template-columns: 1fr 1.5fr;
+  }
+
+  .header-logo img {
+    width: 120px;
+  }
+
+  .header-navigation {
+    gap: 20px;
+  }
+
+  .header-illustration img {
+    width: 160px;
+    height: 55px;
+  }
+
+  .about-introduction {
+    grid-template-columns: minmax(0, 1fr) 160px;
+  }
+
+  .about-introduction-image img {
+    max-width: 155px;
+  }
+
+  .about-me-section {
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 15px;
+  }
+
+  .contact-content {
+    grid-template-columns: 110px minmax(0, 1fr) 110px;
+  }
+
+  .contact-decoration img {
+    max-width: 105px;
+  }
+
+  .contact-cards {
+    gap: 8px;
+  }
+
+}
+
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+
+  .about-page {
+    padding: 12px;
+  }
+
+  /* Header */
+
+  .header-main {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .header-logo img {
+    width: 125px;
+  }
+
+  .header-navigation {
+    align-self: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    padding: 0;
+  }
+
+  .header-illustration {
+    margin-top: 0;
+    align-self: center;
+  }
+
+  .header-illustration img {
+    width: 175px;
+    height: 65px;
+  }
+
+
+  /* Introduction */
+
+  .about-introduction {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+    gap: 10px;
+  }
+
+  .about-introduction-content {
+    width: 100%;
+  }
+
+  .section-heading {
+    font-size: 19px;
+    flex-wrap: wrap;
+  }
+
+  .section-heading img {
+    width: 19px;
+    height: 19px;
+  }
+
+  .about-introduction-image img {
+    max-width: 160px;
+  }
+
+
+  /* Feature Cards */
+
+  .website-features {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .website-feature-card {
+    min-height: 110px;
+  }
+
+  .website-feature-card img {
+    width: 60px;
+    height: 50px;
+  }
+
+
+  /* Meet the Girl */
+
+  .about-me-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+    gap: 15px;
+  }
+
+  .about-me-image {
+    width: 100%;
+  }
+
+  .about-me-image > img {
+    max-width: 260px;
+  }
+
+  .about-me-content {
+    width: 100%;
+  }
+
+  .technology-badges {
+    margin-top: 10px;
+  }
+
+
+  /* Contact */
+
+  .contact-section {
+    padding: 20px 12px;
+  }
+
+  .contact-content {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .contact-decoration img {
+    max-width: 115px;
+  }
+
+  .contact-cards {
+    grid-template-columns: 1fr;
+    max-width: 240px;
+    gap: 10px;
+  }
+
+  .contact-card {
+    min-height: 95px;
+  }
+
+  .about-footer {
+    padding-bottom: 15px;
+  }
+
+}
